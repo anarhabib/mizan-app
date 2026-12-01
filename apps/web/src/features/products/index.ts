@@ -15,3 +15,5 @@ export {
   productFacetsQuery,
   refreshPurchaseProducts,
 } from "./api/queries";
+export { prepareProductPhoto, photoAccept } from "./lib/photo";
+export { putSignedPhoto } from "./api/mutations";

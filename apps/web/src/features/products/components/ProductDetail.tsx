@@ -41,6 +41,7 @@ import { categoryLabel } from "@mizan/contracts";
 import { ProductStatusBadge } from "./ProductList";
 import { ProductPanel } from "./ProductPanel";
 import { ProductPhoto } from "./ProductPhoto";
+import { ProductCatalog } from "./ProductCatalog";
 import { ProductRepairs, type RepairEditorView } from "./ProductRepairs";
 import { RepairEditor, RepairSubmit } from "./RepairEditor";
 
@@ -214,6 +215,12 @@ export function ProductDetail({
                 product={detail.data}
                 upload={upload}
                 refresh={() => void detail.refetch()}
+              />
+              <ProductCatalog
+                key={JSON.stringify(detail.data.catalog)}
+                scope={scope}
+                product={detail.data}
+                owner={owner}
               />
               <ProductRecord
                 product={detail.data}

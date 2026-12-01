@@ -262,6 +262,13 @@ Sending changes the product to `IN_REPAIR` and creates a `REPAIR_SENT` inventory
 - Sale and product histories include return links and derived status. Resellable pieces reuse their original product identity and can receive another receipt. Damaged pieces use `UNAVAILABLE` until a repair completes. Canceling a repair of a damaged return restores `UNAVAILABLE`. A set's availability continues to use its current members.
 - Receipt net gross profit sums the retained items' sale-time margin. Dashboard net gross profit subtracts the returned items' sale-time margin on the dates those returns occur. A returned legacy or cross-currency cost snapshot that cannot support a reversal leaves the affected period's net gross profit unknown. A later resale uses its own sale-time snapshot. Refunds and debt cancellations are settlement events and do not change merchandise margin.
 
+### Public catalog
+
+- Owner, per store (`/organizations/:organizationId/stores/:storeId/catalog`): `GET` returns `StoreCatalogSettings`; `PATCH` takes `StoreCatalogInput` (all fields, unknown keys rejected). Errors: `INVALID_CATALOG` with `field`, `CATALOG_SLUG_CONFLICT` (409). Changing a saved slug is `INVALID_CATALOG` on `slug`. Logo and cover: `POST .../catalog/:asset/upload` returns `{uploadId, uploadUrl}`, then `POST .../catalog/:asset {uploadId}`; `DELETE .../catalog/:asset`. `asset` is `logo` or `cover`. Owner mode only.
+- Product: `POST /products` and registration accept `catalogVisible` (default true) and `catalogTitle` (≤120). `PATCH /products/:id/catalog {catalogVisible, catalogTitle}` returns 204, Owner mode only. `ProductDetail.catalog` is `{visible, title, path?}`; `path` (`/{slug}/p/{publicId}`) appears once the store catalog exists. Build the public URL with `VITE_CATALOG_ORIGIN`.
+- Public, no auth, GET only, `/public/catalogs/:slug`: store profile (`PublicStore`), `/products?category=&q=&cursor=` (24 per page, `PublicProductPage`), `/products/:publicId`, `/products/:publicId/image/:size` and `/:asset/:size` (480, 960, 1600; WebP). Every miss is the same 404 `{code:"NOT_FOUND"}`; bad input is 400; 429 `RATE_LIMITED`. Responses are `public, max-age=60`.
+- Rate limit: 120 requests a minute per address. The catalog server sends `x-catalog-proxy-secret` and `x-catalog-client-ip`; the visitor address is trusted only with the secret (`MIZAN_CATALOG_PROXY_SECRET`, at least 32 characters). `MIZAN_TRUST_PROXY_HOPS` sets trusted proxy hops for direct visitors.
+
 ### Operational dashboard
 
 All dashboard endpoints require an active store assignment. Paths below start with `O/stores/:storeId`. Response types are in `packages/contracts/src/dashboard.ts`.

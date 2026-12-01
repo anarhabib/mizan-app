@@ -1,6 +1,7 @@
 import { parseDecimal, roundMoneyHalfUp } from "./decimal.js";
 import { currencyMinorUnits, type MoneyInput } from "./money.js";
 import { parsePurity } from "./settings.js";
+import { parseProductCatalogInput } from "./catalog.js";
 import {
   categoryIdPattern,
   parseCategoryName,
@@ -78,6 +79,9 @@ export type ProductCreateInput = ProductAcquisitionInput & {
   metalType?: ProductMetal;
   gemstones?: ProductGemstone[];
   note?: string;
+  /** Defaults to true for new products. */
+  catalogVisible?: boolean;
+  catalogTitle?: string | null;
 };
 
 export interface ProductListItem {
@@ -116,6 +120,8 @@ export interface ProductDetail extends ProductListItem {
   acquisitionBreakdown?: AcquisitionBreakdown;
   canEditAcquisition?: boolean;
   canDelete?: boolean;
+  /** `path` is the public catalog path, present once the store catalog exists. */
+  catalog?: { visible: boolean; title: string | null; path?: string };
   note: string | null;
   createdAt: string;
   photo: { url: string; contentType: string; size: number } | null;
@@ -271,6 +277,18 @@ export function parseProductCreate(
       ? undefined
       : cleanText(raw.note, 2000);
   if (note === null) return { field: "note" };
+  let catalog: { catalogVisible?: boolean; catalogTitle?: string | null } = {};
+  if (raw.catalogVisible !== undefined || raw.catalogTitle !== undefined) {
+    const parsed = parseProductCatalogInput({
+      catalogVisible: raw.catalogVisible ?? true,
+      ...(raw.catalogTitle !== undefined && { catalogTitle: raw.catalogTitle }),
+    });
+    if ("field" in parsed)
+      return {
+        field: parsed.field === "body" ? "catalogVisible" : parsed.field,
+      };
+    catalog = parsed.input;
+  }
   return {
     input: {
       ...acquisition.input,
@@ -281,6 +299,7 @@ export function parseProductCreate(
       note,
       ...(raw.metalType && { metalType: raw.metalType }),
       ...(raw.gemstones !== undefined && groups),
+      ...catalog,
     },
     total: acquisition.total,
   };

@@ -41,5 +41,19 @@
     "page": "Page {{page}}",
     "previous": "Previous page",
     "next": "Next page"
+  },
+  "qr": {
+    "link": "Catalog link",
+    "imageLabel": "QR code for {{name}}",
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "png": "Download PNG",
+    "svg": "Download SVG",
+    "hint": "Place the QR code on a display, the counter or packaging. Customers scan it with their phone camera to open the catalog. SVG prints best.",
+    "opensNewTab": "opens in a new tab",
+    "shareFailed": "Could not share. Copy the link instead.",
+    "copyFailed": "Could not copy the link.",
+    "downloadFailed": "Could not download the QR code."
   }
 }

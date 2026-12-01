@@ -6,6 +6,8 @@ export interface ProductPhotoStorage {
   inspect(key: string): Promise<{ contentType: string; size: number } | null>;
   signDownload(key: string): Promise<string>;
   signDownloads(keys: string[]): Promise<Map<string, string>>;
+  /** Reads a private object for server-side processing; null when it is missing. */
+  read?(key: string, maxBytes: number): Promise<Uint8Array | null>;
 }
 
 type PhotoScope = Pick<AccessContext, "organizationId" | "storeId">;
@@ -131,6 +133,29 @@ export function createProductPhotoStorage(
       if (!response.ok) throw new AccessError("PHOTO_UNAVAILABLE");
       const { signedURL } = await readJson<{ signedURL?: string }>(response);
       return signedUrl(signedURL, endpoint + "?");
+    },
+    async read(key, maxBytes) {
+      let response: Response;
+      try {
+        response = await fetch(base + "/object/authenticated/" + path(key), {
+          headers: {
+            apikey: serviceRoleKey,
+            Authorization: "Bearer " + serviceRoleKey,
+          },
+          redirect: "error",
+          signal: AbortSignal.timeout(10000),
+        });
+      } catch {
+        throw new AccessError("PHOTO_UNAVAILABLE");
+      }
+      if (response.status === 400 || response.status === 404) return null;
+      if (!response.ok) throw new AccessError("PHOTO_UNAVAILABLE");
+      const declared = Number(response.headers.get("content-length"));
+      if (declared > maxBytes) throw new AccessError("PHOTO_UNAVAILABLE");
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (bytes.byteLength > maxBytes)
+        throw new AccessError("PHOTO_UNAVAILABLE");
+      return bytes;
     },
     async signDownloads(keys) {
       const requested = new Set(keys);

@@ -51,7 +51,9 @@ export type AccessFailure =
   | "PRODUCT_EDIT_CONFLICT"
   | "PRODUCT_DELETE_CONFLICT"
   | "PHOTO_CONFLICT"
-  | "PHOTO_UNAVAILABLE";
+  | "PHOTO_UNAVAILABLE"
+  | "INVALID_CATALOG"
+  | "CATALOG_SLUG_CONFLICT";
 
 const details = {
   INVALID_RETURN: {
@@ -236,6 +238,14 @@ const details = {
   INVALID_MEMBERSHIP: {
     statusCode: 400,
     message: "Dəvət məlumatlarını yoxlayın.",
+  },
+  INVALID_CATALOG: {
+    statusCode: 400,
+    message: "Kataloq məlumatlarını yoxlayın.",
+  },
+  CATALOG_SLUG_CONFLICT: {
+    statusCode: 409,
+    message: "Bu kataloq ünvanı artıq istifadə olunur.",
   },
 } as const;
 

@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type {
+  ProductCatalogInput,
   ProductAcquisitionInput,
   ProductRegistrationInput,
   ProductRegistrationReceipt,
@@ -213,4 +214,21 @@ export async function putSignedPhoto(uploadUrl: string, jpeg: Blob) {
       "Signed photo upload failed",
     );
   }
+}
+
+export function useUpdateProductCatalog(scope: ProductScope, id: string) {
+  const client = useQueryClient();
+  return useMutation<void, ApiError, ProductCatalogInput>({
+    retry: false,
+    mutationFn: (body) =>
+      apiRequest<void>(
+        productPath(scope, `/${encodeURIComponent(id)}/catalog`),
+        { method: "PATCH", body },
+      ),
+    onSettled: () =>
+      client.invalidateQueries({
+        queryKey: productKeys.detail(scope, id),
+        exact: true,
+      }),
+  });
 }

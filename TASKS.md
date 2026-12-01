@@ -69,7 +69,7 @@ Prompts referenced below are in `docs/CODEX_PROMPTS.md`.
 
 ## Later
 
-- [ ] Public QR catalog as a separate app (`apps/catalog`, server-rendered or static, separate public response shapes, rate limited)
+- [x] Public QR catalog as a separate app (`apps/catalog`, server-rendered or static, separate public response shapes, rate limited)
 - [ ] Barcode or camera scanning for stock items
 
 ## Routine

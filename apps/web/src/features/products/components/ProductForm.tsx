@@ -21,6 +21,7 @@ import {
 } from "@mizan/contracts";
 import { MoneyText } from "@/shared/ui/MoneyText";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { ApiError } from "@/shared/lib/api";
 import { categoryQuery } from "@/features/product-categories";
 import { useWorkspace } from "@/features/workspace";
@@ -51,6 +52,7 @@ type TextField =
   | "acquisitionCost.currency"
   | "fixedSellingPrice.amount"
   | "fixedSellingPrice.currency"
+  | "catalogTitle"
   | "note";
 
 export type ProductFormState = UseFormReturn<
@@ -89,6 +91,8 @@ export function productDefaults(
     fixedSellingPrice: product?.fixedSellingPrice ?? { amount: "", currency },
     gemstones: product?.gemstones?.map(gemstoneFormDefaults) ?? [],
     note: product?.note ?? "",
+    catalogVisible: product?.catalog?.visible ?? true,
+    catalogTitle: product?.catalog?.title ?? "",
   };
 }
 
@@ -569,7 +573,65 @@ export function ProductFields({
         </div>
       </ProductDisclosure>
       {!product && renderText("note", errors.note)}
+      {!product && (
+        <CatalogFields form={form} busy={busy}>
+          {renderText("catalogTitle", errors.catalogTitle)}
+        </CatalogFields>
+      )}
     </div>
+  );
+}
+
+function CatalogFields({
+  form,
+  busy,
+  children,
+}: {
+  form: ProductFormState;
+  busy: boolean;
+  children: React.ReactNode;
+}) {
+  const { t } = useTranslation("products");
+  const id = useId();
+  const visible = useWatch({ control: form.control, name: "catalogVisible" });
+  return (
+    <section
+      aria-labelledby={`${id}-title`}
+      className="grid gap-3 rounded-md border p-3"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="grid gap-1">
+          <Label id={`${id}-title`} htmlFor={`${id}-switch`}>
+            {t("catalog.visible")}
+          </Label>
+          <p id={`${id}-hint`} className="text-sm text-muted-foreground">
+            {t("catalog.visibleHint")}
+          </p>
+        </div>
+        <Controller
+          control={form.control}
+          name="catalogVisible"
+          render={({ field }) => (
+            <Switch
+              id={`${id}-switch`}
+              className="relative mt-1 shrink-0 after:absolute after:-inset-y-3 after:inset-x-0 motion-reduce:transition-none **:data-[slot=switch-thumb]:motion-reduce:transition-none"
+              aria-describedby={`${id}-hint`}
+              checked={field.value ?? true}
+              disabled={busy}
+              onCheckedChange={field.onChange}
+            />
+          )}
+        />
+      </div>
+      {visible !== false && (
+        <>
+          {children}
+          <p className="text-sm text-muted-foreground">
+            {t("catalog.titleHint")}
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 

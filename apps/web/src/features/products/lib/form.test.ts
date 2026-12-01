@@ -27,8 +27,26 @@ describe("product creation validation", () => {
         purity: 585,
         weight: "1.025",
         acquisitionCostPerGram: { amount: "120.05", currency: "EUR" },
+        catalogVisible: true,
+        catalogTitle: null,
       },
     });
+  });
+
+  it("sends the catalog choice and drops the title when hidden", () => {
+    expect(
+      resolveProductForm({ ...valid, catalogTitle: "  Zərif üzük " }).values,
+    ).toMatchObject({ catalogVisible: true, catalogTitle: "Zərif üzük" });
+    expect(
+      resolveProductForm({
+        ...valid,
+        catalogVisible: false,
+        catalogTitle: "Zərif üzük",
+      }).values,
+    ).toMatchObject({ catalogVisible: false, catalogTitle: null });
+    expect(
+      resolveProductForm({ ...valid, catalogTitle: "x".repeat(121) }).errors,
+    ).toEqual({ catalogTitle: { type: "validate" } });
   });
 
   it("maps invalid weight and unselected purity to their form fields", () => {

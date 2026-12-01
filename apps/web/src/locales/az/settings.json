@@ -58,5 +58,67 @@
   "genericError": "Xəta baş verdi. Yenidən cəhd edin.",
   "retry": "Yenidən cəhd et",
   "saving": "Saxlanılır…",
-  "saved": "Parametrlər yadda saxlanıldı."
+  "saved": "Parametrlər yadda saxlanıldı.",
+  "catalog": {
+    "title": "Onlayn kataloq",
+    "description": "Müştərilər mağazanın məhsullarını QR kod və ya link ilə telefonda görür. Kataloq hər mağaza üçün ayrıdır.",
+    "saved": "Kataloq ayarları saxlanıldı.",
+    "save": "Kataloq ayarlarını saxla",
+    "hoursExample": "B.e.–Ş. 10:00–20:00",
+    "groups": {
+      "store": "Mağaza məlumatları",
+      "display": "Müştərilər nəyi görür",
+      "address": "Kataloq ünvanı",
+      "branding": "Loqo və örtük şəkli"
+    },
+    "fields": {
+      "enabled": "Kataloqu aktiv et",
+      "displayName": "Mağazanın adı",
+      "address": "Ünvan",
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp nömrəsi",
+      "openingHours": "İş saatları",
+      "description": "Qısa təsvir",
+      "instagramUrl": "Instagram linki",
+      "mapUrl": "Xəritə linki",
+      "showPrice": "Məhsul qiymətini göstər",
+      "showWeight": "Çəkini göstər",
+      "showPurity": "Əyarı göstər",
+      "indexable": "Axtarış sistemlərində göstər",
+      "slug": "Link ünvanı"
+    },
+    "hints": {
+      "enabled": "Söndürüldükdə kataloq linki açılmır. Məlumatlar saxlanılır.",
+      "displayName": "Boş qalsa, “{{name}}” göstərilir.",
+      "showPrice": "Aktiv olduqda məhsulların satış qiyməti müştərilərə görünəcək. Söndürüldükdə qiymətlər kataloqun heç bir hissəsində göstərilməyəcək. Yalnız məhsulda yazılmış sabit satış qiyməti göstərilir; sabit qiyməti olmayan məhsulda qiymət görünmür.",
+      "indexable": "Söndürüldükdə kataloq Google kimi axtarış nəticələrində çıxmır. Link və QR kod yenə işləyir.",
+      "slug": "Kiçik latın hərfləri, rəqəmlər və tire, 3–40 simvol. Ünvan bir dəfə təyin olunur, çünki çap olunmuş QR kodlar ondan asılıdır.",
+      "slugLocked": "Ünvan dəyişdirilmir, çünki çap olunmuş QR kodlar ondan asılıdır.",
+      "brandingAfterSave": "Loqo və örtük şəkli kataloq ayarları ilk dəfə saxlanıldıqdan sonra əlavə edilə bilər."
+    },
+    "errors": {
+      "slug": "Ünvan üçün kiçik latın hərfləri, rəqəmlər və tire istifadə edin (3–40 simvol).",
+      "slugTaken": "Bu ünvan artıq istifadə olunur. Başqasını seçin.",
+      "displayName": "Ad 80 simvoldan çox olmamalıdır.",
+      "description": "Təsvir 600 simvoldan çox olmamalıdır.",
+      "address": "Ünvan 200 simvoldan çox olmamalıdır.",
+      "openingHours": "İş saatları 200 simvoldan çox olmamalıdır.",
+      "phone": "Nömrəni ölkə kodu ilə yazın, məsələn +994 50 123 45 67.",
+      "whatsapp": "Nömrəni ölkə kodu ilə yazın, məsələn +994 50 123 45 67.",
+      "mapUrl": "https:// ilə başlayan link daxil edin.",
+      "instagramUrl": "https:// ilə başlayan link daxil edin."
+    },
+    "assets": {
+      "logo": "Loqo",
+      "cover": "Örtük şəkli",
+      "present": "Əlavə edilib",
+      "none": "Əlavə edilməyib",
+      "add": "Əlavə et",
+      "replace": "Dəyiş",
+      "remove": "Sil"
+    },
+    "shareTitle": "QR kod və paylaşma",
+    "noOrigin": "Kataloq domeni hələ təyin edilməyib. Domen qurulduqdan sonra link və QR kod burada görünəcək.",
+    "shareAfterEnable": "Link və QR kod kataloq aktiv edilib saxlanıldıqdan sonra görünəcək."
+  }
 }
