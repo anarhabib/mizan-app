@@ -5,12 +5,11 @@ import { Button } from "@/components/ui/button";
 export function ProductsNavigation({ view }: { view?: "sets" }) {
   const { t } = useTranslation("products");
   return (
-    <nav aria-label={t("title")} className="mb-4 flex flex-wrap gap-2">
-      <Button
-        asChild
-        variant={view ? "outline" : "secondary"}
-        className="min-h-11 lg:min-h-9"
-      >
+    <nav
+      aria-label={t("title")}
+      className="tab-nav mb-4 flex w-fit max-w-full flex-wrap"
+    >
+      <Button asChild variant="ghost" className="min-h-11 lg:min-h-9">
         <Link
           to="/products"
           aria-current={view ? undefined : "page"}
@@ -24,11 +23,7 @@ export function ProductsNavigation({ view }: { view?: "sets" }) {
           {t("title")}
         </Link>
       </Button>
-      <Button
-        asChild
-        variant={view ? "secondary" : "outline"}
-        className="min-h-11 lg:min-h-9"
-      >
+      <Button asChild variant="ghost" className="min-h-11 lg:min-h-9">
         <Link
           to="/products"
           search={{ view: "sets" }}

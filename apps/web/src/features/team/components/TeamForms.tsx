@@ -92,7 +92,7 @@ export function InviteForm({
             maxLength={254}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? `${id}-email-error` : undefined}
-            className="min-h-11 lg:min-h-8"
+            className="min-h-11 lg:min-h-9"
             {...register("email")}
           />
           {errors.email && (
@@ -127,7 +127,7 @@ export function InviteForm({
           pending={isSubmitting}
           type="submit"
           disabled={busy || isSubmitting || stores.length === 0}
-          className="min-h-11 lg:col-start-3 lg:row-start-2 lg:min-h-8"
+          className="min-h-11 lg:col-start-3 lg:row-start-2 lg:min-h-9"
         >
           {t("actions.invite")}
         </PendingButton>
@@ -198,7 +198,7 @@ export function AssignStoreForm({
         variant="outline"
         size="sm"
         disabled={busy || isSubmitting || !stores.length}
-        className="min-h-11 lg:min-h-8"
+        className="min-h-11 lg:min-h-9"
       >
         {t("actions.assign")}
       </PendingButton>

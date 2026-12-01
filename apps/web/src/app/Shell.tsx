@@ -8,7 +8,7 @@ import {
   Receipt,
   Settings,
   Truck,
-  // Users,
+  Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -51,8 +51,8 @@ const items = [
   { to: "/sales", namespace: "sales", icon: Receipt },
   { to: "/customers", namespace: "customers", icon: ContactRound },
   { to: "/suppliers", namespace: "suppliers", icon: Truck, ownerOnly: true },
+  { to: "/team", namespace: "team", icon: Users, ownerOnly: true },
   settingsItem,
-  // { to: "/team", namespace: "team", icon: Users, ownerOnly: true },
 ] as const;
 export function Shell() {
   return (
