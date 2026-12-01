@@ -1,6 +1,10 @@
 import { Prisma } from "@mizan/database";
 import { randomUUID } from "node:crypto";
-import { categoryLabel } from "@mizan/contracts";
+import {
+  categoryLabel,
+  currencyMinorUnits,
+  roundPrice,
+} from "@mizan/contracts";
 import type {
   MoneyInput,
   ProductAcquisitionInput,
@@ -618,9 +622,21 @@ export async function getProduct(
     : null;
   const aznPerUnit =
     sellingRate && (await goldExchangeRate(options.db, currency));
-  const selling =
+  const calculated =
     aznPerUnit &&
     goldValue(sellingRate, row.netGoldWeight, currency, aznPerUnit);
+  const { priceRounding } = access.settings;
+  const selling =
+    calculated && priceRounding
+      ? {
+          ...calculated,
+          amount: roundPrice(
+            calculated.amount,
+            priceRounding,
+            currencyMinorUnits(currency),
+          ),
+        }
+      : calculated;
   const metalOnly =
     row.gemstones.length > 0 || Boolean(detail.fixedSellingPrice);
   return {

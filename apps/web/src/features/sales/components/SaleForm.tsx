@@ -65,6 +65,7 @@ function SalePriceField({
   component,
   currency,
   retailRates,
+  priceRounding,
   id,
   error,
   disabled,
@@ -76,6 +77,7 @@ function SalePriceField({
   component?: JewelrySetProduct;
   currency: string;
   retailRates: SaleOptions["retailRates"];
+  priceRounding: SaleOptions["priceRounding"];
   id: string;
   error?: FieldError;
   disabled: boolean;
@@ -107,7 +109,7 @@ function SalePriceField({
   const appliedRate = enteredRate ?? storeRate ?? "";
   const suggestion =
     eligible && weight
-      ? suggestedItemAmount(appliedRate, weight, currency)
+      ? suggestedItemAmount(appliedRate, weight, currency, priceRounding)
       : undefined;
   const initialAmount = initialProductSaleAmount(product, currency, suggestion);
   const { getValues, setValue } = form;
@@ -131,9 +133,13 @@ function SalePriceField({
       (metalOnly && !useMetalSuggestion)
     )
       return;
-    setValue(name, suggestedItemAmount(rate, weight, currency) ?? "", {
-      shouldDirty: true,
-    });
+    setValue(
+      name,
+      suggestedItemAmount(rate, weight, currency, priceRounding) ?? "",
+      {
+        shouldDirty: true,
+      },
+    );
   }
 
   return (
@@ -595,6 +601,7 @@ export function SaleForm({
           component={setCheckout?.products[0]}
           currency={currency}
           retailRates={options.retailRates}
+          priceRounding={options.priceRounding}
           disabled={disabled}
           id="sale-amount"
           error={errors.saleAmount}
@@ -612,6 +619,7 @@ export function SaleForm({
               component={setCheckout?.products[index + 1]}
               currency={currency}
               retailRates={options.retailRates}
+              priceRounding={options.priceRounding}
               disabled={disabled}
               id={`sale-item-amount-${item.id}`}
               error={errors.items?.[index]?.saleAmount}

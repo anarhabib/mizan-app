@@ -2,6 +2,8 @@ import {
   currencyMinorUnits,
   parseDecimal,
   roundMoneyHalfUp,
+  roundPrice,
+  type PriceRounding,
   type ProductDetail,
 } from "@mizan/contracts";
 
@@ -52,6 +54,7 @@ export function suggestedItemAmount(
   rate: string,
   weight: string,
   currency: string,
+  rounding?: PriceRounding,
 ) {
   if (!validGramRate(rate)) return undefined;
   try {
@@ -60,10 +63,11 @@ export function suggestedItemAmount(
     if (grams <= 0n) return undefined;
     const units = BigInt(roundMoneyHalfUp(rate, 16).replace(".", ""));
     const digits = (units * grams).toString().padStart(20, "0");
-    const amount = roundMoneyHalfUp(
-      digits.slice(0, -19) + "." + digits.slice(-19),
-      currencyMinorUnits(currency),
-    );
+    const exact = digits.slice(0, -19) + "." + digits.slice(-19);
+    const minorUnits = currencyMinorUnits(currency);
+    const amount = rounding
+      ? roundPrice(exact, rounding, minorUnits)
+      : roundMoneyHalfUp(exact, minorUnits);
     return amount.split(".")[0].length <= 16 ? amount : undefined;
   } catch {
     return undefined;

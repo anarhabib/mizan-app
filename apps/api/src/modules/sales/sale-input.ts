@@ -97,6 +97,12 @@ function reportingRate(value: unknown, currency: string, required: boolean) {
     : undefined;
 }
 
+function roundingToken(value: unknown) {
+  if (typeof value !== "string" || !/^(1|5|10):(NEAREST|UP|DOWN)$/.test(value))
+    throw new AccessError("INVALID_SALE", "rateId");
+  return value;
+}
+
 function parseTradeIns(value: unknown, currency: string) {
   const scale = currencyMinorUnits(currency);
   const lines = value === undefined ? [] : value;
@@ -120,6 +126,9 @@ function parseTradeIns(value: unknown, currency: string) {
       }),
       ...(line.rateExchangeRate !== undefined && {
         rateExchangeRate: decimal(line.rateExchangeRate, 8, 12, "rateId"),
+      }),
+      ...(line.rateRounding !== undefined && {
+        rateRounding: roundingToken(line.rateRounding),
       }),
       overrideAmount:
         line.overrideAmount === undefined

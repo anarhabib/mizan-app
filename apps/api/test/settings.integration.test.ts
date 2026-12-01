@@ -135,6 +135,30 @@ test.skipIf(!db)(
         (await access()).json().settings.salespersonCanViewAcquisitionCost,
       ).toBe(false);
 
+      const rounding = { step: 5, mode: "UP" };
+      expect(
+        (await update("settings/price-rounding", rounding, "seller"))
+          .statusCode,
+      ).toBe(403);
+      for (const invalid of [{ step: 2, mode: "UP" }, { step: 5 }])
+        expect(
+          (await update("settings/price-rounding", invalid)).statusCode,
+        ).toBe(400);
+      expect(
+        (await update("settings/price-rounding", rounding)).statusCode,
+      ).toBe(200);
+      expect((await access()).json().settings.priceRounding).toEqual(rounding);
+      expect((await directory()).json().settings.priceRounding).toEqual(
+        rounding,
+      );
+      expect(
+        (await update("settings/price-rounding", { step: 0, mode: "UP" }))
+          .statusCode,
+      ).toBe(200);
+      expect((await access()).json().settings).not.toHaveProperty(
+        "priceRounding",
+      );
+
       expect((await update("purities", { value: 1001 })).statusCode).toBe(400);
       expect(
         (await update("purities", { value: 620 }, "seller")).statusCode,

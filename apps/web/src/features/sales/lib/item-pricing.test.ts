@@ -6,6 +6,12 @@ test("multiplies decimal rates by net weight and rounds in the sale currency", (
   expect(suggestedItemAmount("12.345", "0.500", "KWD")).toBe("6.173");
   expect(suggestedItemAmount("12.345", "0.500", "JPY")).toBe("6");
   expect(suggestedItemAmount("0", "0.500", "AZN")).toBe("0.00");
+  expect(
+    suggestedItemAmount("421.12", "0.500", "AZN", { step: 1, mode: "NEAREST" }),
+  ).toBe("211.00");
+  expect(
+    suggestedItemAmount("421.12", "0.500", "AZN", { step: 5, mode: "DOWN" }),
+  ).toBe("210.00");
 });
 
 test("rejects unusable weights, invalid rates and oversized totals", () => {

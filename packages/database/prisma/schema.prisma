@@ -92,6 +92,8 @@ model Organization {
   name                              String
   defaultCurrency                   String                   @db.Char(3)
   paymentCurrencies                 String[]                 @default([])
+  priceRoundingStep                 Int                      @default(0)
+  priceRoundingMode                 String                   @default("NEAREST")
   salespersonCanViewAcquisitionCost Boolean                  @default(false)
   createdAt                         DateTime                 @default(now())
   memberships                       OrganizationMembership[]

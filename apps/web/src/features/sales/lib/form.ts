@@ -152,6 +152,7 @@ function parseTradeInRows(
       overrideAmount,
       ...(rate.marketQuoteId && { marketQuoteId: rate.marketQuoteId }),
       ...(rate.rateExchangeRate && { rateExchangeRate: rate.rateExchangeRate }),
+      ...(rate.rateRounding && { rateRounding: rate.rateRounding }),
     });
   }
   return { lines };
