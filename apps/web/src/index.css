@@ -324,6 +324,57 @@ html {
   box-shadow: inset 2px 0 var(--brand-accent);
 }
 
+/* Shared tab look. Unlayered so it applies over the primitives' utilities. */
+:is([data-slot="tabs-list"], .tab-nav) {
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+}
+
+:is([data-slot="tabs-trigger"], .tab-nav > a) {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+:is([data-slot="tabs-trigger"], .tab-nav > a):hover {
+  color: var(--foreground);
+}
+
+/* Leaves the focus border of the primitives in place. */
+:is([data-slot="tabs-trigger"], .tab-nav > a):not(:focus, :focus-visible) {
+  border-color: transparent;
+}
+
+:is(
+  [data-slot="tabs-trigger"][data-state="active"],
+  .tab-nav > a[aria-current="page"]
+) {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+:is(
+  [data-slot="tabs-trigger"][data-state="active"],
+  .tab-nav > a[aria-current="page"]
+)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.625rem 2px;
+  height: 2px;
+  background: var(--brand-accent);
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  [data-slot="tabs-trigger"][data-state="active"] {
+    outline: 2px solid Highlight;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-slot="alert-dialog-overlay"],
   [data-sonner-toast] {

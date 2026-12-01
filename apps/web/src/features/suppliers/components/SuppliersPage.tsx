@@ -152,13 +152,13 @@ function Directory({
         <TabsList
           aria-label={t("title")}
           variant="line"
-          className="mb-2 grid h-auto w-full grid-cols-2 border-b group-data-horizontal/tabs:h-auto"
+          className="mb-2 flex h-auto w-fit max-w-full flex-wrap group-data-horizontal/tabs:h-auto"
         >
           {(["suppliers", "purchases"] as const).map((tab) => (
             <TabsTrigger
               key={tab}
               value={tab}
-              className="min-h-11 min-w-0 px-1 py-2 text-center wrap-anywhere whitespace-normal after:bg-brand-accent motion-reduce:transition-none motion-reduce:after:transition-none"
+              className="min-h-11 flex-auto px-4 py-1 lg:min-h-9 after:bg-brand-accent motion-reduce:transition-none motion-reduce:after:transition-none"
             >
               {t(tab === "suppliers" ? "title" : "purchases")}
             </TabsTrigger>
