@@ -75,6 +75,7 @@ Dashboard is the authenticated landing page. Its widgets use scoped summary, act
 
 - react-hook-form. Validation comes from the `@mizan/contracts` parsers (`parseProductCreate`, `parsePurity`, `parseMoney`) wrapped by one small resolver helper in `shared/lib`; map server `field` errors to form fields.
 - Numeric fields are text inputs with `inputMode="decimal"` and string values.
+- Use the shared `Input` for decimal fields. With `inputMode="decimal"` it turns a single comma into a dot, so forms and the API receive dot decimals. Values with mixed or repeated separators stay unchanged and fail validation.
 - Show errors after the user has interacted (blur or submit), not on load or while typing.
 - Labels always visible (no placeholder-only labels). Set `autocomplete` and `enterkeyhint` where relevant.
 - Submit button reflects pending state and is disabled while pending.
