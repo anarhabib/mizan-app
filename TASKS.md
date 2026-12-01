@@ -45,14 +45,14 @@ Prompts referenced below are in `docs/CODEX_PROMPTS.md`.
 
 - [x] Read-only audit (`docs/BACKEND_AUDIT.md`): owner-only enforcement, acquisition-cost hiding, sale transaction, idempotency replay, float arithmetic, test coverage
 - [ ] Fix serious audit findings before Prompt 4
-- [ ] Return 400/404 in `{code,message}` shape for malformed JSON and unknown routes (not 500)
-- [ ] Validate route params (UUID ids) on membership and settings routes
+- [x] Return 400/404 in `{code,message}` shape for malformed JSON and unknown routes (not 500)
+- [x] Validate route params (UUID ids) on membership and settings routes
 - [ ] Confirm the invitation email link opens the web accept-invitation route (Supabase site URL and template)
 - [ ] Confirm which Supabase sign-in methods are enabled and match the login page
 
 ## Before production
 
-- [ ] Decide hosting: same origin for web and `/api` behind one proxy, or add `@fastify/cors` with an allow-list
+- [x] Decide hosting: same origin for web and `/api` behind one proxy, or add `@fastify/cors` with an allow-list
 - [ ] Production Supabase project: URL, publishable key, redirect URLs, SMTP for invitations
 - [ ] Environment variables set, no service-role key or database URL in the browser build
 - [ ] Backup and restore tested (`docs/BACKUP_RESTORE.md`)

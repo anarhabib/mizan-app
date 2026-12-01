@@ -55,6 +55,11 @@ export async function buildApp(
       ],
     });
   }
+  app.setNotFoundHandler((_request, reply) =>
+    reply
+      .code(404)
+      .send({ code: "ROUTE_NOT_FOUND", message: "Ünvan tapılmadı." }),
+  );
   await app.register(healthRoutes, { prefix: "/api/v1" });
   await app.register(requestContextRoutes, {
     prefix: "/api/v1",
