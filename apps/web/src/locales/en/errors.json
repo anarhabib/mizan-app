@@ -46,5 +46,7 @@
   "SALE_CONFLICT": "Sale details have changed. Refresh and try again.",
   "AUTH_UNAVAILABLE": "Authentication is unavailable. Try again.",
   "PHOTO_UNAVAILABLE": "Photo service is unavailable. Try again.",
+  "INVALID_REQUEST": "The request is invalid.",
+  "ROUTE_NOT_FOUND": "The requested address was not found.",
   "INTERNAL_ERROR": "Something went wrong. Try again."
 }

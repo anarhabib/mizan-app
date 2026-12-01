@@ -8,6 +8,16 @@
 - Earlier entries list physical iOS and Android checks, live Storage verification, staging deployment and live smoke tests as open. No later entry records them as complete.
 - Documentation refresh: the contracts build, 30 contracts tests and 181 web tests passed. API and database tests were not run. The revised backup verification SQL was checked against the Prisma schema but not executed, because Docker was not running.
 
+## Task 26 — pilot readiness (December 1, 2026)
+
+- Hosting stays on Cloudflare Pages and Render free plans without a custom domain. [Staging deployment](docs/STAGING_DEPLOYMENT.md#free-plans-without-a-domain) records the cold start, Auth email, invitation SMTP and backup limits.
+- Malformed JSON, empty or oversized bodies and unsupported content types now return `INVALID_REQUEST` with their 4xx status instead of 500. Unknown routes return `ROUTE_NOT_FOUND`. Both codes are localized in AZ, EN and RU.
+- Membership and settings ID validation already existed. Tests now cover malformed IDs and salesperson denials for invitation, member and purity actions.
+- `scripts/backup.mjs` backs up a hosted project's database and product photos and checks that the `mizan` schema restores. It was run against a disposable fixture, including a missing-photo failure, and against local Supabase with one temporary Storage object whose bytes matched. It has not run against a hosted project. Auth and Storage restore remain unverified, and no daily schedule exists.
+- On disposable PostgreSQL after all migrations: build, TypeScript, 4 schema tests, 30 contracts tests, 194 web tests and 100 API tests passed with the live Storage test skipped. That test then passed against local Supabase. Root and web lint passed. `format:check` reports line endings on this Windows checkout (`core.autocrlf=true`) and passes with `--end-of-line auto`. It does not cover `apps/web`.
+- Open before the pilot: deployment and hosted smoke tests, a separate shop-data project, a working invitation and Auth email relay, scheduled off-machine backups, a full restore drill and physical phone checks.
+- No migration or hosted data change. Branch is `task/26-pilot-readiness`.
+
 ## Task 25 — sale returns and refunds (November 25, 2026)
 
 - Sales detail records complete or selected-item returns and immediate or later partial refunds in AZ, EN and RU. `apps/web/src/features/sales/components/SaleReturnPanel.tsx` uses the shared drawer and sheet, a server-reviewed allocation, and retry keys scoped to the signed-in account and store. Sales Overview keeps its sale-date cohort and shows gross sales, returns, net sales and collections. Customer history and Dashboard reflect debt, return and refund events. Profit reversals use sale-time costs and remain Owner-only.

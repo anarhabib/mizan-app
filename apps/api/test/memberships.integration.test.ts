@@ -154,6 +154,36 @@ test.skipIf(!db)(
         }),
       ).toBe(2);
 
+      const pending = (await invite("pending@example.com")).json().id;
+      for (const path of [
+        "invitations",
+        `invitations/${pending}/revoke`,
+        `invitations/${pending}/resend`,
+        `members/${salesperson}/deactivate`,
+        `members/${salesperson}/reactivate`,
+        `members/${salesperson}/stores/${second.id}/assign`,
+        `members/${salesperson}/stores/${store.id}/remove`,
+      ]) {
+        const denied = await request(
+          "POST",
+          `${base}/${path}`,
+          "seller",
+          path === "invitations"
+            ? { email: "denied@example.com", storeId: store.id }
+            : undefined,
+        );
+        expect(denied.statusCode, path).toBe(403);
+      }
+      for (const path of [
+        "invitations/not-a-uuid/revoke",
+        "members/not-a-uuid/deactivate",
+        `members/${salesperson}/stores/not-a-uuid/assign`,
+      ])
+        expect((await action(path)).statusCode, path).toBe(403);
+      expect((await action(`invitations/${pending}/revoke`)).statusCode).toBe(
+        200,
+      );
+
       expect(
         (await action(`members/${salesperson}/deactivate`)).statusCode,
       ).toBe(200);

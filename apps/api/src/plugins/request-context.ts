@@ -38,6 +38,22 @@ export interface AccessOptions {
 
 type ScopeParams = { organizationId: string; storeId: string };
 
+// Fastify's own rejections of a malformed request, such as invalid JSON or an
+// oversized body. Their messages can echo input, so they are not forwarded.
+function isRequestError(error: unknown): error is { statusCode: number } {
+  const { code, statusCode } = (error ?? {}) as {
+    code?: unknown;
+    statusCode?: unknown;
+  };
+  return (
+    typeof code === "string" &&
+    code.startsWith("FST_ERR_") &&
+    typeof statusCode === "number" &&
+    statusCode >= 400 &&
+    statusCode < 500
+  );
+}
+
 export function requireStoreAccess(db: AccessDatabase) {
   return async (request: FastifyRequest<{ Params: ScopeParams }>) => {
     if (!request.identity) throw new AccessError("UNAUTHENTICATED");
@@ -78,6 +94,12 @@ export const requestContextRoutes: FastifyPluginAsync<{
   app.decorateRequest("access", null);
 
   app.setErrorHandler((error, request, reply) => {
+    if (isRequestError(error)) {
+      return reply.code(error.statusCode).send({
+        code: "INVALID_REQUEST",
+        message: "Sorğu düzgün deyil.",
+      });
+    }
     if (!(error instanceof AccessError)) {
       request.log.error(
         { errorType: error instanceof Error ? error.name : typeof error },

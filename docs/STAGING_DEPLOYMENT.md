@@ -2,6 +2,17 @@
 
 Use the existing Supabase Cloud project for PostgreSQL, Auth and Storage. Deploy a reviewed revision of `anarhabib/mizan-app` manually. Both builds run from the repository root.
 
+## Free plans without a domain
+
+Decision (December 1, 2026): continue on Cloudflare Pages and Render free plans without a custom domain. Use the `*.pages.dev` and `*.onrender.com` addresses. Limits below were checked by web search on that date; confirm them in the provider dashboards.
+
+- **Cold start.** A free Render service stops after 15 minutes without requests and takes about a minute to start again ([free instances](https://render.com/docs/free)). Open the app before the shop opens and expect a slow first request after a quiet period. Keep `MIZAN_GOLD_PRICE_SYNC=on-demand`.
+- **Auth email.** Supabase's built-in email sender delivers only to members of the project's team and has a very low hourly limit ([custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp)). Signup confirmation and password reset for anyone else need custom SMTP in Supabase. Google sign-in does not depend on these emails, once the provider is configured.
+- **Invitations.** The API sends invitation links only by email, and Free Render blocks SMTP ports 25, 465 and 587 ([changelog](https://render.com/changelog/free-web-services-will-no-longer-allow-outbound-traffic-to-smtp-ports)). `MIZAN_SMTP_URL` needs a relay that accepts another port, for example `smtp://<login>:<key>@<relay-host>:2525`. The API requires STARTTLS for remote relays. Without a working relay, a salesperson cannot be invited.
+- **Sender address.** Without a domain, the relay must allow a verified single sender address. Brevo documents port 2525 ([SMTP relay](https://developers.brevo.com/docs/smtp-integration)); single-sender use of a personal mailbox is not confirmed, and such messages may be rejected or marked as spam. Send a real invitation and a password reset to a second mailbox before the pilot.
+- **Database.** The Free plan has no automatic backups and can pause an inactive project. Use the [hosted backup](BACKUP_RESTORE.md#hosted-supabase-backup).
+- **Data separation.** Real shop data belongs in a Supabase project that development and test work never uses. Local development currently points at a hosted project, so decide which project holds shop data before entering any.
+
 ## Render web service
 
 Choose the **Node** runtime, leave **Root Directory** blank, set **Auto-Deploy** to **Off**, and use `/api/v1/health` for the health check. Render supplies `PORT` and the API binds to `0.0.0.0`. [Render web service settings](https://render.com/docs/web-services)

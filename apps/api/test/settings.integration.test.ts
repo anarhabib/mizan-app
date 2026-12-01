@@ -136,6 +136,22 @@ test.skipIf(!db)(
       ).toBe(false);
 
       expect((await update("purities", { value: 1001 })).statusCode).toBe(400);
+      expect(
+        (await update("purities", { value: 620 }, "seller")).statusCode,
+      ).toBe(403);
+      expect(
+        (await update("purities/585/deactivate", {}, "seller")).statusCode,
+      ).toBe(403);
+      expect(
+        (
+          await send(
+            "POST",
+            "/api/v1/organizations/not-a-uuid/purities",
+            "owner",
+            { value: 620 },
+          )
+        ).statusCode,
+      ).toBe(403);
       expect((await update("purities", { value: 610 })).statusCode).toBe(200);
       expect((await update("purities", { value: 610 })).statusCode).toBe(409);
       expect((await update("purities/610/deactivate", {})).statusCode).toBe(

@@ -1,6 +1,38 @@
-# Local backup and restore
+# Backup and restore
 
 The milestone recovery objective permits at most 24 hours of data loss. Before pilot use, take a backup at least daily and after consequential changes, retain a copy away from the development machine, and repeat an isolated restore drill. Record the backup time, source commit, database version, archive hash, restored record checks, and recovery duration. Current execution evidence belongs in `PROJECT_STATE.md`.
+
+## Hosted Supabase backup
+
+The Supabase Free plan has no automatic backups and pauses a project after a week of low activity ([pricing](https://supabase.com/pricing), checked December 1, 2026). During the pilot, run [the backup script](../scripts/backup.mjs) at least daily from a computer with Node and Docker running. It only reads from Supabase.
+
+The script:
+
+1. Dumps the `mizan`, `auth` and `storage` schemas into `database.dump`.
+2. Downloads every object in the `product-photos` bucket.
+3. Restores the `mizan` schema into a temporary container without networking, counts every table, and checks that each referenced product photo was downloaded. It removes that container afterward.
+4. Writes `manifest.json` with hashes and counts. A folder that still ends in `.partial` is a failed backup.
+
+Auth and Storage are included in the archive but are not restore-tested by the script. A whole-stack recovery with sign-in and signed photo access is still a separate drill.
+
+Keep the settings in a file outside the repository, for example `%LOCALAPPDATA%Mizanackup.env`:
+
+| Name | Value |
+| --- | --- |
+| `BACKUP_DATABASE_URL` | Session pooler URI on port 5432 with `sslmode=verify-full&sslrootcert=/ca.crt` |
+| `BACKUP_CA_CERT` | Local path of the CA certificate downloaded from the Supabase database settings |
+| `BACKUP_SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `BACKUP_SERVICE_ROLE_KEY` | Service-role key. This file is a secret |
+| `BACKUP_DIR` | Optional output folder. Default: `%LOCALAPPDATA%Mizanackups` |
+| `BACKUP_PG_IMAGE` | Optional. Default: `postgres:17-alpine`. Its major version must not be older than the server's |
+
+```powershell
+node --env-file="$env:LOCALAPPDATAMizanackup.env" scripts/backup.mjs
+```
+
+The archive and photos contain customer data and Auth records. After each run, copy the finished folder to encrypted or access-controlled storage away from this computer. A synchronized cloud folder chosen as `BACKUP_DIR` can serve this purpose. The script does not delete old backups. To run it daily, create a Windows Task Scheduler task for the command above, make sure Docker is running at that time, and check regularly that new finished folders appear.
+
+The rest of this document covers the local Supabase stack and the manual restore comparison.
 
 ## What to preserve
 

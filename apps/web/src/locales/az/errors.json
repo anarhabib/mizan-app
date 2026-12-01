@@ -46,5 +46,7 @@
   "SALE_CONFLICT": "Satış məlumatları dəyişib. Yeniləyin.",
   "AUTH_UNAVAILABLE": "Giriş xidməti əlçatan deyil. Yenidən cəhd edin.",
   "PHOTO_UNAVAILABLE": "Şəkil xidməti əlçatan deyil. Yenidən cəhd edin.",
+  "INVALID_REQUEST": "Sorğu düzgün deyil.",
+  "ROUTE_NOT_FOUND": "Ünvan tapılmadı.",
   "INTERNAL_ERROR": "Xəta baş verdi. Yenidən cəhd edin."
 }
