@@ -1,7 +1,13 @@
 import * as React from "react";
 import { cn } from "cn";
+import { normalizeDecimalSeparator } from "@/shared/lib/decimal-input";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({
+  className,
+  type,
+  onChange,
+  ...props
+}: React.ComponentProps<"input">) {
   return (
     <input
       type={type}
@@ -13,6 +19,12 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         className,
       )}
       {...props}
+      onChange={(event) => {
+        // Runs first so form state receives the normalized value.
+        if (props.inputMode === "decimal")
+          normalizeDecimalSeparator(event.currentTarget);
+        onChange?.(event);
+      }}
     />
   );
 }
