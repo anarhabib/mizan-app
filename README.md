@@ -41,20 +41,28 @@ To include API access, onboarding, invitation, settings, and product integration
 ## Owner signup and language
 
 1. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `apps/web/.env.local`. Point the API to the same Supabase project and apply the Prisma migrations before starting the apps. See `.env.example` for the expected variables.
-2. Open http://127.0.0.1:3000/login. Create an account or sign in. If you have no store assignments, enter an organization name, a store name, and a default currency.
-3. A single assignment opens automatically. For multiple assignments, the header store picker saves your selection in the browser. Use the language menu to choose Azerbaijani, English, or Russian.
+2. Open http://127.0.0.1:3000/login. Create an account or sign in. If you have no store assignments, enter your full name, an organization name, a store name, and a default currency.
+3. A single assignment opens automatically. For multiple assignments, the header store picker saves your selection in the browser. Choose Azerbaijani, English, or Russian from the account menu, or from the language button on the sign-in screen.
 4. Password reset uses `/auth/callback`. Allow the full callback URL in Supabase and open the reset email in Mailpit when testing locally.
 
 ## Local salesperson invitations
 
 1. Apply the Prisma migrations and start local Supabase with Mailpit SMTP enabled. For the API process set `MIZAN_SMTP_URL=smtp://127.0.0.1:54325` and `MIZAN_INVITATION_FROM=mizan@example.test`. When using a different loopback SMTP port, set the URL to match. Keep the full stack on loopback and use test addresses during development.
-2. Create an invitation through the API with an owner session. Open Mailpit at http://127.0.0.1:54324 and follow the captured link in a separate browser profile or private window.
+2. With an owner session, create an invitation on the Team page. Its navigation link is currently hidden, so open http://127.0.0.1:3000/team directly. Open Mailpit at http://127.0.0.1:54324 and follow the captured link in a separate browser profile or private window.
 3. Sign in or register using the invited address. If Supabase requires confirmation, confirm the email before accepting the invitation. Creating an Auth account alone does not grant store access. Use confirmed email settings for hosted environments.
 4. A link expires after 48 hours and can be accepted once. Resending creates a new link and invalidates the old one. If SMTP fails, the owner can resend the stored invitation. Deactivation and store removal preserve the membership and assignment records while blocking access on the next API request.
 
 ## Organization settings
 
-Open **Organization settings** from an owner workspace. The default currency is set during onboarding. Owners can change salesperson cost visibility, manage purity grades, and enter exact purchase rates per gram for each currency and purity. Changing a rate creates a history entry. Deactivating a grade removes it from new rate entry while keeping its history.
+Open **Settings** from an owner workspace. Onboarding sets the initial default currency. Owners can:
+
+- choose the default currency for new sales and the accepted payment currencies
+- change salesperson cost visibility
+- add, deactivate and reactivate purity grades
+- manage product categories
+- set store gold pricing rules for retail selling, scrap buying and scrap selling, with a store default and per-purity overrides
+
+Gold prices are in AZN per gram. A rule is a fixed price, or a percentage or amount adjustment to the market reference. Each change adds a history entry. See [the gold price contract](docs/API_NOTES.md#gold-prices).
 
 ## Local product photos
 

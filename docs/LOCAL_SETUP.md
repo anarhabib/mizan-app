@@ -41,7 +41,7 @@ if (!$env:DATABASE_URL -or !$env:SUPABASE_PUBLISHABLE_KEY) {
 
 ## Cloud dev project
 
-Create a Supabase project for development. Use its **Session pooler** connection string for `DATABASE_URL`. Disable email confirmation in the project's Auth settings, then set the Site URL and allowed redirect URLs to `http://localhost:5173`. Create a **private** Storage bucket named `product-photos`, with a 5 MiB file size limit and JPEG, PNG, and WebP as the allowed MIME types.
+Create a Supabase project for development. Use its **Session pooler** connection string for `DATABASE_URL`. Disable email confirmation in the project's Auth settings, then set the Site URL to `http://127.0.0.1:3000` and allow the redirect URL `http://127.0.0.1:3000/auth/callback**`. Create a **private** Storage bucket named `product-photos`, with a 5 MiB file size limit and JPEG, PNG, and WebP as the allowed MIME types.
 
 Against this project's database, run `pnpm.cmd --filter @mizan/database exec prisma migrate deploy` (Prisma `migrate deploy`; never run `migrate dev` or reset). Copy `apps/api/.env.example` to `apps/api/.env` and fill in the project values. Create `apps/web/.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the same project. Keep server-only keys and the database URL in `apps/api/.env` only.
 
@@ -57,7 +57,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Storage bucket provisioning failed' }
 pnpm.cmd dev
 ```
 
-Each independently opened terminal needs its own environment configuration. `pnpm dev` builds the shared packages, then starts Fastify and Next.js. For a production build locally, run `pnpm.cmd build`, then run `pnpm.cmd --filter @mizan/api start` and `pnpm.cmd --filter @mizan/web start` in separate configured terminals.
+Each independently opened terminal needs its own environment configuration. `pnpm dev` builds the shared packages, then starts Fastify and the Vite dev server. For a production build locally, run `pnpm.cmd build`, then run `pnpm.cmd --filter @mizan/api start` and `pnpm.cmd --filter web preview --port 3000` in separate configured terminals.
 
 ## Check the schema used by the running API
 
@@ -93,9 +93,9 @@ pnpm.cmd --filter @mizan/database exec prisma migrate status
 
 Open `/login`, create an account, and confirm your full name, organization, first store, and default currency. The local Supabase configuration disables email confirmation. Password reset emails appear in Mailpit and use the allowed redirect `http://127.0.0.1:3000/auth/callback`.
 
-Create a salesperson invitation through the API with an owner session. Follow the Mailpit link in a separate browser profile so the owner session stays available. Invitations expire after 48 hours and support new and existing Auth accounts. The application starts in Azerbaijani and offers Azerbaijani, English, and Russian in the header language menu.
+With an owner session, create a salesperson invitation on the Team page. Its navigation link is currently hidden, so open `/team` directly. Follow the Mailpit link in a separate browser profile so the owner session stays available. Invitations expire after 48 hours and support new and existing Auth accounts. The application starts in Azerbaijani and offers Azerbaijani, English, and Russian. Change the language from the account menu, or from the language button on the sign-in screen.
 
-Use `/products/new` to add inventory, `/products` to find items, and `/sales/new` to record an ordinary sale or old-gold trade-in. Keep money and weights as explicit decimal inputs with currency, grams, and purity. Sale confirmation saves the selected rate and financial snapshots for later history.
+Use `/products` to add and find inventory. Start a sale, with or without an old-gold trade-in, from an in-stock product's details or the Dashboard's sale quick action. `/sales` shows sales history and receipts. Keep money and weights as explicit decimal inputs with currency, grams, and purity. Sale confirmation saves the selected rate and financial snapshots for later history.
 
 ### Google and Apple sign-in
 
@@ -144,39 +144,7 @@ Remove-Item Env:MIZAN_TEST_DATABASE_URL
 
 For the real Storage integration test, set `MIZAN_TEST_STORAGE_ORIGIN` to the local Supabase API URL and `MIZAN_TEST_STORAGE_SERVICE_ROLE_KEY` to its local service-role key before running `pnpm.cmd --filter @mizan/api test products.integration.test.ts`. The database integration tests use `DATABASE_URL`; the API integration tests use `MIZAN_TEST_DATABASE_URL`. An unset API test URL skips those integration cases.
 
-The Playwright acceptance suite creates real accounts, invitations, products, and sales, and expires one test invitation through SQL. Use a disposable local Supabase stack. Its `MIZAN_TEST_DATABASE_URL` must equal the database configured in the running API. The suite requires local email confirmation to be disabled, as in the checked-in configuration. It retains fixtures with unique account names for inspection.
-
-For the isolated stack used in Task 12, prepare a separate configuration without resetting the development stack.
-
-```powershell
-New-Item -ItemType Directory -Force .local/acceptance/supabase | Out-Null
-$mizanTestConfig = Get-Content supabase/config.toml -Raw
-$mizanTestConfig = $mizanTestConfig.Replace('mizan-app', 'mizan-task12').Replace('543', '553').Replace('3000', '3100')
-Set-Content .local/acceptance/supabase/config.toml $mizanTestConfig
-pnpm.cmd exec supabase start --workdir .local/acceptance
-if ($LASTEXITCODE -ne 0) { throw 'Acceptance stack startup failed' }
-$mizanAcceptance = pnpm.cmd exec supabase status --workdir .local/acceptance --output json | ConvertFrom-Json
-if ($LASTEXITCODE -ne 0) { throw 'Acceptance stack status failed' }
-$env:DATABASE_URL = $mizanAcceptance.DB_URL
-$env:MIZAN_TEST_DATABASE_URL = $env:DATABASE_URL
-$env:SUPABASE_URL = $mizanAcceptance.API_URL
-$env:SUPABASE_PUBLISHABLE_KEY = $mizanAcceptance.ANON_KEY
-$env:SUPABASE_SERVICE_ROLE_KEY = $mizanAcceptance.SERVICE_ROLE_KEY
-$env:MIZAN_WEB_ORIGIN = 'http://127.0.0.1:3100'
-$env:MIZAN_API_URL = 'http://127.0.0.1:3101'
-$env:PORT = '3101'
-$env:MIZAN_SMTP_URL = 'smtp://127.0.0.1:55325'
-$env:MIZAN_INVITATION_FROM = 'mizan@example.test'
-$env:MIZAN_TEST_MAILPIT_URL = 'http://127.0.0.1:55324'
-pnpm.cmd --filter @mizan/database run migrate
-if ($LASTEXITCODE -ne 0) { throw 'Acceptance migrations failed' }
-pnpm.cmd build
-if ($LASTEXITCODE -ne 0) { throw 'Acceptance build failed' }
-pnpm.cmd exec playwright install chromium
-if ($LASTEXITCODE -ne 0) { throw 'Chromium installation failed' }
-```
-
-Start the API with `pnpm.cmd --filter @mizan/api start` and the web server with `pnpm.cmd --filter @mizan/web exec next start --hostname 127.0.0.1 --port 3100` in separate terminals with that same environment. In another configured terminal run `pnpm.cmd exec playwright test`. Stop both application processes afterward and run `pnpm.cmd exec supabase stop --workdir .local/acceptance` to retain test data. Acceptance evidence and unverified states are recorded in `PROJECT_STATE.md`.
+`pnpm test` runs the contracts, API and web unit tests. The repository has no end-to-end acceptance suite. The earlier Playwright suite was removed with the previous frontend. For form layout and keyboard behavior, run the [mobile form browser checks](../apps/web/tests/mobile-forms/README.md). Verification evidence and unverified states are recorded in `PROJECT_STATE.md`.
 
 ## Troubleshooting and shutdown
 

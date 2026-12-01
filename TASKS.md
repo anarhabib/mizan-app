@@ -3,6 +3,12 @@
 Status as of the frontend rebuild. Update a checkbox only when its status changes.
 Prompts referenced below are in `docs/CODEX_PROMPTS.md`.
 
+> Note (December 1, 2026): some wording below predates later work. Current status is in `PROJECT_STATE.md`.
+> - "In progress": the Prompt 1 foundation has shipped. Its unticked review items have no recorded sign-off.
+> - Customers, returns and refunds now exist in the API and web app. Stock adjustments and inventory reports remain undecided.
+> - The API now allows a single configured web origin through `@fastify/cors`, as used by `docs/STAGING_DEPLOYMENT.md`. The production hosting box stays open.
+> - The Team page exists, and its navigation link is hidden.
+
 ## Done
 
 - [x] Remove old frontend styles and source
@@ -13,11 +19,11 @@ Prompts referenced below are in `docs/CODEX_PROMPTS.md`.
 
 ## In progress
 
-- [ ] Prompt 1: frontend foundation (Codex running)
+- [x] Prompt 1: frontend foundation (Codex running)
   - [ ] Review PR: only `apps/web`, docs and `.env.example` changed; nothing in `apps/api` or `packages`
   - [ ] Shell looks right at 390px and 1280px, light and dark
   - [ ] Accent color comes from the preset, no extra colors
-  - [ ] `DESIGN.md` starts with `Status: current`
+  - [x] `DESIGN.md` starts with `Status: current`
   - [ ] Read Codex's open questions, then merge
 
 ## Frontend sequence
@@ -25,15 +31,15 @@ Prompts referenced below are in `docs/CODEX_PROMPTS.md`.
 - [x] Add before Prompt 2: `pnpm --filter web add @supabase/supabase-js`, create `apps/web/.env.local` (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`; publishable key only)
 - [x] Prompt 2: auth, workspace, onboarding, invitation accept
   - [ ] Test login, logout, onboarding, store switch, expired session on a phone
-- [ ] Add before Prompt 3: `pnpm dlx shadcn@latest add select textarea alert-dialog switch tabs`
+- [x] Add before Prompt 3: `pnpm dlx shadcn@latest add select textarea alert-dialog switch tabs`
 - [x] Prompt 3: products (reference feature)
   - [ ] Check re-renders with React DevTools "highlight updates"
   - [ ] Test photo upload from a real phone camera
   - [ ] Fix anything wrong now, every later feature copies this one
 - [x] Prompt 4: sales (needs the backend audit below first)
   - [ ] Test double tap, slow network and retry: only one sale must exist
-- [ ] Prompt 5: settings (owner)
-- [ ] Prompt 6: team (owner)
+- [x] Prompt 5: settings (owner)
+- [x] Prompt 6: team (owner)
 
 ## Backend (parallel, does not block Prompts 1 to 3)
 
@@ -55,10 +61,10 @@ Prompts referenced below are in `docs/CODEX_PROMPTS.md`.
 
 ## Product decisions to make
 
-- [ ] Do you need a live trade-in value preview before submitting a sale? (needs a backend `POST /sales/preview`)
+- [x] Do you need a live trade-in value preview before submitting a sale? (needs a backend `POST /sales/preview`)
 - [ ] Which are needed: returns, refunds, stock adjustments, customers, reports? (none exist in the API yet; each is a backend task, then a frontend prompt)
 - [ ] Add typed responses for `/sales/options`, settings and membership actions to `@mizan/contracts`
-- [ ] Final brand: logo SVG and accent color (one file and one token)
+- [x] Final brand: logo SVG and accent color (one file and one token)
 - [ ] Installable PWA for the shop phones?
 
 ## Later

@@ -110,8 +110,9 @@ SELECT "id", "productId", "actorId", "idempotencyKey", "currency",
        "paymentExchangeRate", "convertedPayment", "changeAmount", "createdAt"
 FROM mizan."Sale" ORDER BY "organizationId", "storeId", "id";
 
-SELECT "id", "saleId", "rateId", "purity", "weight", "appliedRate",
-       "calculatedValue", "acceptedValue", "overridden"
+SELECT "id", "saleId", "storeGoldPriceRuleId", "goldMarketQuoteId", "purity",
+       "weight", "appliedRate", "rateExchangeRate", "calculatedValue",
+       "acceptedValue", "overridden"
 FROM mizan."TradeIn" ORDER BY "organizationId", "storeId", "id";
 
 SELECT "tradeInId", "receivedAt" FROM mizan."ReceivedOldGold"
@@ -120,12 +121,26 @@ ORDER BY "organizationId", "storeId", "tradeInId";
 SELECT "id", "actorId", "kind", "productId", "saleId", "tradeInId", "createdAt"
 FROM mizan."InventoryMovement" ORDER BY "organizationId", "storeId", "id";
 
--- Expected result is zero after restoring the unique sale and stock relationships.
+-- Expected result is zero: every sold item that was not returned is still SOLD.
+-- Receipts without SaleItem rows use the product on the receipt itself.
+WITH sold AS (
+  SELECT "organizationId", "storeId", "saleId", "productId" FROM mizan."SaleItem"
+  UNION ALL
+  SELECT s."organizationId", s."storeId", s."id", s."productId" FROM mizan."Sale" s
+  WHERE NOT EXISTS (
+    SELECT 1 FROM mizan."SaleItem" i
+    WHERE (i."organizationId", i."storeId", i."saleId") =
+          (s."organizationId", s."storeId", s."id"))
+)
 SELECT count(*) AS inconsistent_sold_products
-FROM mizan."Sale" s
+FROM sold
 JOIN mizan."Product" p ON (p."organizationId", p."storeId", p."id") =
-                         (s."organizationId", s."storeId", s."productId")
-WHERE p."status" <> 'SOLD';
+                         (sold."organizationId", sold."storeId", sold."productId")
+WHERE p."status" <> 'SOLD'
+  AND NOT EXISTS (
+    SELECT 1 FROM mizan."SaleReturnItem" r
+    WHERE (r."organizationId", r."storeId", r."saleId", r."productId") =
+          (sold."organizationId", sold."storeId", sold."saleId", sold."productId"));
 ```
 
 Also verify Auth linkage on the source and again after a full Supabase recovery. Every Misqal user should resolve to their original Auth identity.
@@ -135,6 +150,8 @@ SELECT count(*) AS missing_auth_identities
 FROM mizan."User" u LEFT JOIN auth.users a ON a.id = u.id
 WHERE a.id IS NULL;
 ```
+
+The query above covers the core inventory and sales tables. It does not list rows from later tables such as sale items, payments, returns and refunds, customers, suppliers and purchases, repairs, jewelry sets, gemstones or gold pricing.
 
 For a stronger comparison, export every restored table's rows in a deterministic order and compare hashes against the same source snapshot. Keep exports private. Record any empty representative table as an unverified business case, create the missing workflow through the application, and repeat the backup drill before declaring acceptance.
 

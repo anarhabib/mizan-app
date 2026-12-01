@@ -20,7 +20,7 @@ apps/web/src/
   locales/      az/, en/ and ru/, one namespace file per feature
 ```
 
-Features include `auth`, `workspace`, `products`, `sales`, `suppliers`, `settings` and `team`.
+Features include `auth`, `workspace`, `dashboard`, `products`, `product-categories`, `sales`, `customers`, `suppliers`, `gold-prices`, `exchange-rates`, `settings` and `team`.
 
 Check `src/components/ui` before building an interactive control. Compose installed shadcn primitives for feature-specific UI and use semantic HTML for structure. When authorized to add a missing primitive, run `pnpm dlx shadcn@latest add <component> --cwd apps/web` without overwriting installed components. Remove the replaced implementation and unused translations.
 

@@ -1,5 +1,7 @@
 # Backend audit
 
+> Historical snapshot. The findings and source links describe commit `b407628`. Later features, including customers, suppliers, repairs, jewelry sets, returns, gold pricing and the dashboard, were not audited here, and line links may no longer match.
+
 Reviewed `b407628` against the [API notes](API_NOTES.md). Scope covers the membership, settings, product and sale services, their authorization and response helpers, and their tests.
 
 ## 1. Owner-only operations
