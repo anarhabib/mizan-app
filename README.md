@@ -48,7 +48,7 @@ To include API access, onboarding, invitation, settings, and product integration
 ## Local salesperson invitations
 
 1. Apply the Prisma migrations and start local Supabase with Mailpit SMTP enabled. For the API process set `MIZAN_SMTP_URL=smtp://127.0.0.1:54325` and `MIZAN_INVITATION_FROM=mizan@example.test`. When using a different loopback SMTP port, set the URL to match. Keep the full stack on loopback and use test addresses during development.
-2. With an owner session, create an invitation on the Team page (the Team navigation link, under More on mobile). Open Mailpit at http://127.0.0.1:54324 and follow the captured link in a separate browser profile or private window.
+2. With an owner session, create an invitation on the Team page. Its navigation link is currently hidden, so open http://127.0.0.1:3000/team directly. Open Mailpit at http://127.0.0.1:54324 and follow the captured link in a separate browser profile or private window.
 3. Sign in or register using the invited address. If Supabase requires confirmation, confirm the email before accepting the invitation. Creating an Auth account alone does not grant store access. Use confirmed email settings for hosted environments.
 4. A link expires after 48 hours and can be accepted once. Resending creates a new link and invalidates the old one. If SMTP fails, the owner can resend the stored invitation. Deactivation and store removal preserve the membership and assignment records while blocking access on the next API request.
 

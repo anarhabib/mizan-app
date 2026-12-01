@@ -3,7 +3,7 @@
 ## Current status (December 1, 2026)
 
 - `main` includes work through Task 25 (sale returns and refunds, [PR #64](https://github.com/anarhabib/mizan-app/pull/64)) and the UI changes in [PR #65](https://github.com/anarhabib/mizan-app/pull/65).
-- `apps/web` is the Vite and React frontend, `apps/api` is the Fastify API, and `packages` holds the shared contracts and the Prisma schema. The Team route is linked in the navigation for owners.
+- `apps/web` is the Vite and React frontend, `apps/api` is the Fastify API, and `packages` holds the shared contracts and the Prisma schema. The Team route exists, and its navigation link is hidden.
 - The dated entries below record each task when it was written. Their notes about local or uncommitted changes, task branches and pending migrations may no longer apply. Entries under "Historical entries" at the end describe the removed Next.js frontend.
 - Earlier entries list physical iOS and Android checks, live Storage verification, staging deployment and live smoke tests as open. No later entry records them as complete.
 - Documentation refresh: the contracts build, 30 contracts tests and 181 web tests passed. API and database tests were not run. The revised backup verification SQL was checked against the Prisma schema but not executed, because Docker was not running.
