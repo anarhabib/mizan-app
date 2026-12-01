@@ -1,5 +1,10 @@
-import { currencyMinorUnits } from "@mizan/contracts";
+import {
+  currencyMinorUnits,
+  priceRoundingToken,
+  roundPrice,
+} from "@mizan/contracts";
 import type {
+  OrganizationSettings,
   SalePaymentStatus,
   SaleTradeInInput,
   SaleTradeInPreview,
@@ -71,11 +76,14 @@ export function calculateTradeIns(
     marketQuoteId?: string;
     rateExchangeRate?: string;
   }[],
+  settings?: Pick<OrganizationSettings, "defaultCurrency" | "priceRounding">,
 ) {
   const tradeIns: SaleTradeInPreview[] = lines.map((line) => {
     const rate = rates.find(({ purity }) => purity === line.purity);
     if (!rate) throw new AccessError("PURITY_CONFLICT", "purity");
+    const rounding = rate.amountPerGram ? settings?.priceRounding : undefined;
     if (
+      line.rateRounding !== (rounding && priceRoundingToken(rounding)) ||
       rate.id !== line.rateId ||
       rate.marketQuoteId !== line.marketQuoteId ||
       (rate.rateExchangeRate === undefined
@@ -84,9 +92,19 @@ export function calculateTradeIns(
           !new SaleDecimal(rate.rateExchangeRate).eq(line.rateExchangeRate))
     )
       throw new AccessError("SALE_CONFLICT", "rateId");
-    const calculatedValue = rate.amountPerGram
+    const exactValue = rate.amountPerGram
       ? new SaleDecimal(line.weight).times(rate.amountPerGram)
       : null;
+    const calculatedValue =
+      exactValue && rounding
+        ? new SaleDecimal(
+            roundPrice(
+              exactValue.toFixed(),
+              rounding,
+              currencyMinorUnits(settings!.defaultCurrency),
+            ),
+          )
+        : exactValue;
     if (calculatedValue?.gte("1e17"))
       throw new AccessError("INVALID_SALE", "weight");
     const acceptedValue = line.overrideAmount ?? calculatedValue?.toFixed();

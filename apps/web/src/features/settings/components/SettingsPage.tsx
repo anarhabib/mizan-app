@@ -22,6 +22,7 @@ import {
 import { settingsErrorKey } from "../lib/form";
 import { DeactivatePurity } from "./DeactivatePurity";
 import { CurrencySettingsForm } from "./CurrencySettingsForm";
+import { PriceRoundingForm } from "./PriceRoundingForm";
 import { PurityForm } from "./SettingsForms";
 import { ProductCategoriesSection } from "./ProductCategoriesSection";
 
@@ -119,6 +120,18 @@ function OwnerSettings({
         error={change?.action === "currencies" ? error : undefined}
         saving={busy && change?.action === "currencies"}
         save={(body) => void save({ action: "currencies", body })}
+      />
+      <PriceRoundingForm
+        key={JSON.stringify([
+          "rounding",
+          settings.defaultCurrency,
+          settings.priceRounding,
+        ])}
+        settings={settings}
+        busy={busy}
+        error={change?.action === "priceRounding" ? error : undefined}
+        saving={busy && change?.action === "priceRounding"}
+        save={(body) => void save({ action: "priceRounding", body })}
       />
       <section
         aria-labelledby="settings-visibility-title"

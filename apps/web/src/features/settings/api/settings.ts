@@ -6,6 +6,7 @@ import {
 import type {
   OrganizationSettings,
   CurrencySettings,
+  PriceRoundingInput,
   StoreContext,
   TradingSettings,
 } from "@mizan/contracts";
@@ -39,6 +40,7 @@ type CostVisibility = Pick<
 export type SettingsChange =
   | { action: "visibility"; body: CostVisibility }
   | { action: "currencies"; body: CurrencySettings }
+  | { action: "priceRounding"; body: PriceRoundingInput }
   | { action: "addPurity"; body: { value: number } }
   | { action: "deactivate" | "reactivate"; value: number };
 
@@ -47,6 +49,11 @@ function saveSettings(scope: SettingsScope, change: SettingsChange) {
   switch (change.action) {
     case "currencies":
       return apiRequest<CurrencySettings>(`${base}/settings/currencies`, {
+        method: "POST",
+        body: change.body,
+      });
+    case "priceRounding":
+      return apiRequest<PriceRoundingInput>(`${base}/settings/price-rounding`, {
         method: "POST",
         body: change.body,
       });
@@ -76,7 +83,7 @@ export function useSaveSettings(scope: SettingsScope) {
       queryKey: settingsKey(scope),
       exact: true,
     });
-    if (change.action === "currencies") {
+    if (change.action === "currencies" || change.action === "priceRounding") {
       const keys = client
         .getQueryCache()
         .findAll()

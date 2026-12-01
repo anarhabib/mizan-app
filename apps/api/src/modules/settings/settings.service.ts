@@ -1,4 +1,10 @@
-import { configuredCurrencies, type TradingSettings } from "@mizan/contracts";
+import {
+  configuredCurrencies,
+  priceRoundingModes,
+  priceRoundingSteps,
+  readPriceRounding,
+  type TradingSettings,
+} from "@mizan/contracts";
 import { AccessError } from "../access/access.errors.js";
 import {
   assertOwner,
@@ -23,6 +29,8 @@ export async function getTradingSettings(
       select: {
         ...settingsSelect,
         paymentCurrencies: true,
+        priceRoundingStep: true,
+        priceRoundingMode: true,
         purities: {
           select: { value: true, active: true },
           orderBy: { value: "asc" },
@@ -30,11 +38,18 @@ export async function getTradingSettings(
       },
     },
   );
-  const { paymentCurrencies, ...settings } = organization;
+  const {
+    paymentCurrencies,
+    priceRoundingStep,
+    priceRoundingMode,
+    ...settings
+  } = organization;
+  const priceRounding = readPriceRounding(priceRoundingStep, priceRoundingMode);
   return {
     settings: {
       ...settings,
       ...(paymentCurrencies.length && { paymentCurrencies }),
+      ...(priceRounding && { priceRounding }),
     },
     purities,
   };
@@ -75,6 +90,30 @@ export function setCurrencies(
       data: { defaultCurrency, paymentCurrencies },
       select: { defaultCurrency: true, paymentCurrencies: true },
     });
+  });
+}
+
+export function setPriceRounding(
+  db: OrganizationDatabase,
+  organizationId: string,
+  ownerId: string,
+  body: unknown,
+) {
+  return ownerChange(db, organizationId, ownerId, async (tx) => {
+    const { step, mode } = (body ?? {}) as Record<string, unknown>;
+    const priceRoundingStep =
+      step === 0 ? 0 : priceRoundingSteps.find((value) => value === step);
+    const priceRoundingMode = priceRoundingModes.find(
+      (value) => value === mode,
+    );
+    if (priceRoundingStep === undefined || !priceRoundingMode)
+      throw new AccessError("INVALID_SETTINGS");
+    await tx.organization.update({
+      where: { id: organizationId },
+      data: { priceRoundingStep, priceRoundingMode },
+      select: { id: true },
+    });
+    return { step: priceRoundingStep, mode: priceRoundingMode };
   });
 }
 

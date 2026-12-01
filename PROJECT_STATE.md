@@ -8,6 +8,14 @@
 - Earlier entries list physical iOS and Android checks, live Storage verification, staging deployment and live smoke tests as open. No later entry records them as complete.
 - Documentation refresh: the contracts build, 30 contracts tests and 181 web tests passed. API and database tests were not run. The revised backup verification SQL was checked against the Prisma schema but not executed, because Docker was not running.
 
+## Task 27 — price rounding (December 1, 2026)
+
+- Owners can round calculated selling prices and old-gold values to 1, 5 or 10 units of the default currency, nearest, up or down. Rounding is off by default.
+- On disposable PostgreSQL after all migrations: 4 schema tests and 101 API tests passed with the live Storage test skipped. They ran with `--no-file-parallelism --testTimeout=60000`; four tests exceeded the 5 second default in a parallel run. 46 contracts tests, 194 web tests, TypeScript and lint passed. Changed files pass Prettier.
+- Chromium against the real API, a disposable database and local Supabase Auth: settings, product estimate and sale checkout at 320px, 390px, 768px and 1280px, with Russian and English (dark) settings layouts. Sales with old gold were recorded, and a rounding change during checkout returned `SALE_CONFLICT`, refreshed the old-gold value and succeeded on retry. A sale amount already in the form is not recalculated by that refresh.
+- Physical iOS and Android checks remain open.
+- Migration `202612010001_price_rounding` was applied with the owner's approval to the hosted database configured in `apps/api/.env`. Prisma reports all 25 migrations applied. Read-only Fastify checks there returned HTTP 200 for store access, trading settings and sale options, with rounding off. No backup was taken before this additive migration. Branch is `task/27-price-rounding`.
+
 ## Task 26 — pilot readiness (December 1, 2026)
 
 - Hosting stays on Cloudflare Pages and Render free plans without a custom domain. [Staging deployment](docs/STAGING_DEPLOYMENT.md#free-plans-without-a-domain) records the cold start, Auth email, invitation SMTP and backup limits.

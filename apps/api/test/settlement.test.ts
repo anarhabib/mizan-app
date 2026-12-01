@@ -53,6 +53,43 @@ describe("sale settlement", () => {
     });
   });
 
+  it("rounds old-gold values and rejects a changed rounding setting", () => {
+    const rates = [
+      { id: "rate-585", purity: 585, amountPerGram: new SaleDecimal("15.28") },
+    ];
+    const settings = {
+      defaultCurrency: "AZN",
+      priceRounding: { step: 1, mode: "NEAREST" },
+    } as const;
+    const line = { purity: 585, weight: "2.000", rateId: "rate-585" };
+    expect(
+      calculateTradeIns(
+        [{ ...line, rateRounding: "1:NEAREST" }],
+        rates,
+        settings,
+      ),
+    ).toMatchObject({
+      tradeIns: [
+        { appliedRate: "15.28", calculatedValue: "31", acceptedValue: "31" },
+      ],
+      tradeInTotal: "31",
+    });
+    expect(
+      calculateTradeIns(
+        [{ ...line, rateRounding: "1:NEAREST", overrideAmount: "30.56" }],
+        rates,
+        settings,
+      ).tradeInTotal,
+    ).toBe("30.56");
+    for (const rateRounding of [undefined, "5:NEAREST"])
+      expect(() =>
+        calculateTradeIns([{ ...line, rateRounding }], rates, settings),
+      ).toThrow(expect.objectContaining({ code: "SALE_CONFLICT" }));
+    expect(() =>
+      calculateTradeIns([{ ...line, rateRounding: "1:NEAREST" }], rates),
+    ).toThrow(expect.objectContaining({ code: "SALE_CONFLICT" }));
+  });
+
   it("rejects trade-ins using stale rate IDs", () => {
     expect(() =>
       calculateTradeIns(

@@ -10,6 +10,7 @@ import {
   getTradingSettings,
   setCostVisibility,
   setCurrencies,
+  setPriceRounding,
 } from "./settings.service.js";
 
 export function registerSettingsRoutes(
@@ -34,6 +35,17 @@ export function registerSettingsRoutes(
     { preHandler },
     (request) =>
       setCurrencies(
+        database(),
+        request.params.organizationId,
+        request.identity!.userId,
+        request.body,
+      ),
+  );
+  app.post<{ Params: Scope }>(
+    `${base}/settings/price-rounding`,
+    { preHandler },
+    (request) =>
+      setPriceRounding(
         database(),
         request.params.organizationId,
         request.identity!.userId,

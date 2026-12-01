@@ -1,5 +1,8 @@
 import { createHash } from "node:crypto";
-import { type OrganizationSettings } from "@mizan/contracts";
+import {
+  priceRoundingToken,
+  type OrganizationSettings,
+} from "@mizan/contracts";
 import type {
   SaleItem,
   SaleDateFilter,
@@ -170,8 +173,10 @@ export async function getSaleOptions(
   const rules = await currentGoldRules(db, context, ["RETAIL_SELL"], purities);
   const market = await readGoldMarket(db);
   const exchangeRate = await goldExchangeRate(db, currency);
+  const { priceRounding } = context.settings;
   return {
     currency,
+    ...(priceRounding && { priceRounding }),
     retailRates: exchangeRate
       ? purities.flatMap((purity) => {
           const { rate } = resolveGoldRate(
@@ -196,6 +201,10 @@ export async function getSaleOptions(
     rates: rates.map(({ amountPerGram, ...rate }) => ({
       ...rate,
       amountPerGram: amountPerGram?.toFixed() ?? null,
+      ...(priceRounding &&
+        amountPerGram && {
+          rateRounding: priceRoundingToken(priceRounding),
+        }),
     })),
   };
 }
@@ -235,7 +244,11 @@ export async function previewSale(
         input.tradeIns.map(({ purity }) => purity),
       )
     : [];
-  const tradeInPreview = calculateTradeIns(input.tradeIns, rates);
+  const tradeInPreview = calculateTradeIns(
+    input.tradeIns,
+    rates,
+    context.settings,
+  );
   if (!input.saleAmounts) return { currency, ...tradeInPreview };
   const saleAmount = input.saleAmounts
     .reduce((total, amount) => total.plus(amount), new SaleDecimal(0))
@@ -967,7 +980,11 @@ export async function recordSale(
             true,
           )
         : [];
-      const { tradeIns } = calculateTradeIns(input.tradeIns, rates);
+      const { tradeIns } = calculateTradeIns(
+        input.tradeIns,
+        rates,
+        access.settings,
+      );
       const settlement = calculateSettlement(
         currency,
         saleAmount,

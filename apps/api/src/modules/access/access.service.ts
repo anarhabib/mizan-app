@@ -1,5 +1,5 @@
 import type { Prisma } from "@mizan/database";
-import type { OrganizationSettings } from "@mizan/contracts";
+import { readPriceRounding, type OrganizationSettings } from "@mizan/contracts";
 import { AccessError } from "./access.errors.js";
 
 export type AccessDatabase = Pick<
@@ -71,6 +71,8 @@ export async function resolveAccessContext(
             select: {
               defaultCurrency: true,
               paymentCurrencies: true,
+              priceRoundingStep: true,
+              priceRoundingMode: true,
               salespersonCanViewAcquisitionCost: true,
             },
           },
@@ -79,6 +81,11 @@ export async function resolveAccessContext(
     },
   });
   if (!assignment) throw new AccessError("ACCESS_DENIED");
+  const { organization } = assignment.membership;
+  const priceRounding = readPriceRounding(
+    organization.priceRoundingStep,
+    organization.priceRoundingMode,
+  );
 
   return {
     userId: identity.userId,
@@ -93,6 +100,7 @@ export async function resolveAccessContext(
       ...(assignment.membership.organization.paymentCurrencies?.length && {
         paymentCurrencies: assignment.membership.organization.paymentCurrencies,
       }),
+      ...(priceRounding && { priceRounding }),
     },
   };
 }

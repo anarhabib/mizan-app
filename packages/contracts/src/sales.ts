@@ -1,3 +1,4 @@
+import type { PriceRounding } from "./settings.js";
 import type { MoneyInput } from "./money.js";
 import type { SaleReturnRecord, SaleReturnStatus } from "./sale-returns.js";
 
@@ -34,6 +35,7 @@ export interface SaleTradeInInput {
   rateId: string | null;
   marketQuoteId?: string;
   rateExchangeRate?: string;
+  rateRounding?: string;
   overrideAmount?: string;
 }
 
@@ -65,6 +67,7 @@ export interface SaleTradeInPreview {
 
 export interface SaleOptions {
   currency: string;
+  priceRounding?: PriceRounding;
   retailRates?: { purity: number; amountPerGram: string }[];
   rates: {
     id: string | null;
@@ -72,6 +75,7 @@ export interface SaleOptions {
     amountPerGram: string | null;
     marketQuoteId?: string;
     rateExchangeRate?: string;
+    rateRounding?: string;
   }[];
 }
 

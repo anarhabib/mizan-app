@@ -14,6 +14,20 @@
     "save": "Kateqoriyanı yadda saxla",
     "saved": "Məhsul kateqoriyaları yeniləndi."
   },
+  "rounding": {
+    "title": "Qiymətlərin yuvarlaqlaşdırılması",
+    "description": "Hesablanan satış qiymətinə və köhnə qızılın dəyərinə tətbiq olunur. Əl ilə yazılan məbləğlər və əvvəlki satışlar dəyişmir.",
+    "step": "Yuvarlaqlaşdırma addımı",
+    "none": "Yuvarlaqlaşdırılmasın",
+    "mode": "İstiqamət",
+    "modes": {
+      "NEAREST": "Ən yaxına",
+      "UP": "Yuxarı",
+      "DOWN": "Aşağı"
+    },
+    "example": "Nümunə:",
+    "save": "Yuvarlaqlaşdırmanı saxla"
+  },
   "currencies": {
     "title": "Valyutalar",
     "default": "Standart satış valyutası",
