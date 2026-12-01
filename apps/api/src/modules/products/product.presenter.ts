@@ -91,6 +91,10 @@ export function detailFields(access: AccessContext) {
     fixedSellingCurrency: true,
     gemstones: gemstoneFields,
     note: true,
+    catalogVisible: true,
+    catalogTitle: true,
+    catalogPublicId: true,
+    store: { select: { catalog: { select: { slug: true } } } },
     createdAt: true,
     photoObjectKey: true,
     photoContentType: true,
@@ -356,6 +360,13 @@ export function presentDetail(
         !row.setMembership &&
         movements.length === 0,
     }),
+    catalog: {
+      visible: row.catalogVisible,
+      title: row.catalogTitle,
+      ...(row.store.catalog && {
+        path: `/${row.store.catalog.slug}/p/${row.catalogPublicId}`,
+      }),
+    },
     note,
     createdAt: createdAt.toISOString(),
     photo:

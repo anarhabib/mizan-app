@@ -52,6 +52,28 @@ Choose **Pages** with no framework preset, the reviewed staging branch as the pr
 
 Pages serves the root HTML for SPA paths such as `/products` and `/auth/callback` when the output has no top-level `404.html`. Keep that file absent. [Pages SPA routing](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering)
 
+## Public catalog (second Pages project)
+
+Release order: database migration, Render API, catalog, then web. Keep automatic deployments off so the web app is not published before the API it needs. Migrations and new variables are always manual.
+
+1. Apply pending migrations to the database Render uses. Builds and start commands do not run them.
+2. In Render, add `MIZAN_CATALOG_PROXY_SECRET` (32 or more random characters, for example from `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) and deploy the API. Enter the value only in the provider dashboards.
+3. Create a separate **Pages** project (not a Worker) for the same repository, root directory at the repository root, no framework preset.
+
+| Setting                        | Value                                                                                                                |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Build command                  | `pnpm install --frozen-lockfile --prod=false && pnpm --filter @mizan/contracts build && pnpm --filter catalog build` |
+| Build output directory         | `apps/catalog/dist`                                                                                                  |
+| `NODE_VERSION`, `PNPM_VERSION` | `24.22.3`, `12.6.0`                                                                                                    |
+| `SKIP_DEPENDENCY_INSTALL`      | `1`                                                                                                                  |
+| `API_ORIGIN`                   | `https://<render-service>.onrender.com`, without `/api/v1`                                                           |
+| `CATALOG_PROXY_SECRET`         | The same value as on Render, stored as a secret                                                                      |
+
+Without the secret the API counts all catalog visitors as one address and applies the 120 requests a minute limit to them together. Set the compatibility date to `2026-04-01` or later; the build was checked with that date in the local Pages emulator (`wrangler pages dev`).
+
+4. Add `VITE_CATALOG_ORIGIN=https://<catalog-project>.pages.dev` to the web Pages project and redeploy it. The value is compiled into the build. Choose the final catalog hostname before printing QR codes.
+5. Check the store page, a product page, product photos, an unknown address (404) and a QR scan from a phone.
+
 ## Supabase Auth and first deployment
 
 1. Choose the stable Pages hostname and confirm the reviewed revision matches the existing database schema. Configure Render with that hostname as `MIZAN_WEB_ORIGIN`. Deploy Render manually and verify the health endpoint.

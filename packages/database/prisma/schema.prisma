@@ -117,8 +117,36 @@ model Store {
   suppliers      Supplier[]
   goldPriceRules StoreGoldPriceRule[]
   ownerOnboardings OwnerOnboarding[]
+  catalog          StoreCatalog?
 
   @@id([organizationId, id])
+  @@schema("mizan")
+}
+
+// Public storefront profile for one store. Contact and branding fields are optional.
+model StoreCatalog {
+  organizationId String   @db.Uuid
+  storeId        String   @db.Uuid
+  slug           String   @unique
+  enabled        Boolean  @default(false)
+  indexable      Boolean  @default(false)
+  showPrice      Boolean  @default(false)
+  showWeight     Boolean  @default(true)
+  showPurity     Boolean  @default(true)
+  displayName    String?
+  description    String?
+  phone          String?
+  whatsapp       String?
+  address        String?
+  openingHours   String?
+  mapUrl         String?
+  instagramUrl   String?
+  logoObjectKey  String?
+  coverObjectKey String?
+  updatedAt      DateTime @default(now()) @updatedAt
+  store          Store    @relation(fields: [organizationId, storeId], references: [organizationId, id], onDelete: Restrict)
+
+  @@id([organizationId, storeId])
   @@schema("mizan")
 }
 
@@ -326,6 +354,10 @@ model Product {
   photoSize              Int?
   note                   String?
   status                 ProductStatus       @default(IN_STOCK)
+  // The owner's choice. Public visibility also requires IN_STOCK and an enabled store catalog.
+  catalogVisible         Boolean             @default(false)
+  catalogTitle           String?
+  catalogPublicId        String              @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   createdAt              DateTime            @default(now())
   store                  Store               @relation(fields: [organizationId, storeId], references: [organizationId, id], onDelete: Restrict)
   grade                  PurityGrade         @relation(fields: [organizationId, purity], references: [organizationId, value], onDelete: Restrict)
@@ -346,6 +378,7 @@ model Product {
   @@id([organizationId, storeId, id])
   @@unique([organizationId, code])
   @@index([organizationId, categoryId])
+  @@index([organizationId, storeId, catalogVisible, status])
   @@schema("mizan")
 }
 

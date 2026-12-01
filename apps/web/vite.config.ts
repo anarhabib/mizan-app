@@ -9,6 +9,8 @@ const publicEnvKeys = [
   "VITE_API_BASE_URL",
   "VITE_SUPABASE_URL",
   "VITE_SUPABASE_PUBLISHABLE_KEY",
+  // Public catalog origin, used only to show the shareable link in Settings.
+  "VITE_CATALOG_ORIGIN",
 ];
 
 export default defineConfig(({ mode }) => {

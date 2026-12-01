@@ -4,6 +4,10 @@ import type { OnboardingDatabase } from "./modules/onboarding/onboarding.service
 import type { MembershipOptions } from "./modules/memberships/membership.routes.js";
 import type { OrganizationDatabase } from "./modules/access/organization-owner.js";
 import { healthRoutes } from "./modules/health/health.routes.js";
+import {
+  publicCatalogRoutes,
+  type PublicCatalogOptions,
+} from "./modules/catalog/public-catalog.routes.js";
 import type { ProductOptions } from "./modules/products/product.service.js";
 import type { SalesDatabase } from "./modules/sales/sale.service.js";
 import type { ExchangeRateCache } from "./modules/exchange-rates/exchange-rates.service.js";
@@ -24,6 +28,9 @@ export interface BuildAppOptions {
   exchangeRatesDb?: ExchangeRateCache;
   goldMarketEnabled?: boolean;
   goldPriceSync?: "interval" | "on-demand";
+  publicCatalog?: PublicCatalogOptions;
+  /** Fastify trustProxy: hop count of trusted proxies in front of the API. */
+  trustProxy?: number;
 }
 
 export async function buildApp(
@@ -41,6 +48,10 @@ export async function buildApp(
     }
   }
   const app = Fastify({
+    ...(options.trustProxy && {
+      trustProxy: (_address: string, hop: number) =>
+        hop < (options.trustProxy ?? 0),
+    }),
     logger: options.logger ? { redact: ["req.headers.authorization"] } : false,
   });
   if (webOrigin) {
@@ -61,6 +72,10 @@ export async function buildApp(
       .send({ code: "ROUTE_NOT_FOUND", message: "Ünvan tapılmadı." }),
   );
   await app.register(healthRoutes, { prefix: "/api/v1" });
+  await app.register(publicCatalogRoutes, {
+    prefix: "/api/v1",
+    ...options.publicCatalog,
+  });
   await app.register(requestContextRoutes, {
     prefix: "/api/v1",
     access: options.access,

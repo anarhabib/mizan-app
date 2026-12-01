@@ -16,6 +16,7 @@ import { registerJewelrySetRoutes } from "../modules/products/jewelry-set.routes
 import { registerRepairRoutes } from "../modules/products/repair.routes.js";
 import { registerCategoryRoutes } from "../modules/products/category.routes.js";
 import type { ProductOptions } from "../modules/products/product.service.js";
+import { registerCatalogRoutes } from "../modules/catalog/catalog.routes.js";
 import { registerSaleRoutes } from "../modules/sales/sale.routes.js";
 import { registerCustomerRoutes } from "../modules/customers/customer.routes.js";
 import { registerSupplierRoutes } from "../modules/suppliers/supplier.routes.js";
@@ -125,6 +126,7 @@ export const requestContextRoutes: FastifyPluginAsync<{
   registerMembershipRoutes(app, access, memberships);
   registerSettingsRoutes(app, access, settingsDb);
   registerProductRoutes(app, access, products);
+  registerCatalogRoutes(app, access, products);
   registerJewelrySetRoutes(app, access, products?.db);
   registerRepairRoutes(app, access, products?.db);
   registerCategoryRoutes(app, access, settingsDb ?? products?.db);

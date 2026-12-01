@@ -36,6 +36,17 @@ const goldPriceSync = process.env.MIZAN_GOLD_PRICE_SYNC || "interval";
 if (goldPriceSync !== "interval" && goldPriceSync !== "on-demand")
   throw new Error("MIZAN_GOLD_PRICE_SYNC must be interval or on-demand");
 
+const trustProxy = Number(process.env.MIZAN_TRUST_PROXY_HOPS ?? "0");
+if (!Number.isInteger(trustProxy) || trustProxy < 0 || trustProxy > 5)
+  throw new Error("MIZAN_TRUST_PROXY_HOPS must be an integer from 0 to 5");
+const catalogProxySecret = process.env.MIZAN_CATALOG_PROXY_SECRET || undefined;
+if (catalogProxySecret && catalogProxySecret.length < 32)
+  throw new Error("MIZAN_CATALOG_PROXY_SECRET must be at least 32 characters");
+const photoStorage =
+  supabaseUrl && storageKey
+    ? createProductPhotoStorage(supabaseUrl, storageKey)
+    : undefined;
+
 const memberships =
   db && issuer
     ? {
@@ -55,15 +66,9 @@ const app = await buildApp({
   exchangeRatesDb: db?.officialExchangeRateSnapshot,
   goldMarketEnabled: goldPriceProvider === "gold-api",
   goldPriceSync,
-  products: db
-    ? {
-        db,
-        storage:
-          supabaseUrl && storageKey
-            ? createProductPhotoStorage(supabaseUrl, storageKey)
-            : undefined,
-      }
-    : undefined,
+  products: db ? { db, storage: photoStorage } : undefined,
+  publicCatalog: { db, storage: photoStorage, proxySecret: catalogProxySecret },
+  trustProxy,
 });
 if (db) app.addHook("onClose", async () => db.$disconnect());
 

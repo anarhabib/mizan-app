@@ -240,7 +240,8 @@
     "fixedSellingPrice": {
       "amount": "Fixed selling price",
       "currency": "Currency"
-    }
+    },
+    "catalogTitle": "Catalog name (optional)"
   },
   "validation": {
     "code": "Enter a valid product code.",
@@ -250,7 +251,8 @@
     "weight": "Enter a valid weight in grams, with up to three decimal places.",
     "netGoldWeight": "Enter the gold alloy weight in grams, excluding stones and other materials. It cannot exceed gross weight.",
     "cost": "Enter a positive rate with up to 16 decimal places and a valid currency. The rounded total must be at least 0.0001 and fit in 16 whole digits.",
-    "note": "Enter a shorter note."
+    "note": "Enter a shorter note.",
+    "catalogTitle": "The catalog name can be up to 120 characters."
   },
   "status": {
     "UNAVAILABLE": "Unavailable",
@@ -358,5 +360,18 @@
       "carats": "Enter a positive carat weight with up to five decimal places. An individual weight cannot exceed the group weight.",
       "text": "Enter a valid value within the field’s length limit."
     }
+  },
+  "catalog": {
+    "visible": "Show in catalog",
+    "visibleHint": "When on, the item appears in the store's online catalog. It is removed from the catalog automatically when sold.",
+    "titleHint": "Customers see this name. If empty, the category name is shown. The internal product name is never shown.",
+    "section": "Online catalog",
+    "shown": "Visible in the catalog",
+    "hiddenByOwner": "Hidden from the catalog",
+    "hiddenByStatus": "Not in the catalog because it is not for sale",
+    "save": "Save catalog choice",
+    "saved": "Catalog choice saved.",
+    "share": "QR code and link",
+    "hideShare": "Hide"
   }
 }

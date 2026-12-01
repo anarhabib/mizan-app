@@ -41,5 +41,19 @@
     "page": "Səhifə {{page}}",
     "previous": "Əvvəlki səhifə",
     "next": "Növbəti səhifə"
+  },
+  "qr": {
+    "link": "Kataloq linki",
+    "imageLabel": "{{name}} üçün QR kod",
+    "share": "Paylaş",
+    "copy": "Linki kopyala",
+    "copied": "Kopyalandı",
+    "png": "PNG yüklə",
+    "svg": "SVG yüklə",
+    "hint": "QR kodu vitrinə, kassaya və ya qutulara yapışdırın. Müştəri telefon kamerası ilə skan edib kataloqu açır. Çap üçün SVG ən keyfiyyətlisidir.",
+    "opensNewTab": "yeni pəncərədə açılır",
+    "shareFailed": "Paylaşmaq mümkün olmadı. Linki kopyalayın.",
+    "copyFailed": "Linki kopyalamaq mümkün olmadı.",
+    "downloadFailed": "QR kodu yükləmək mümkün olmadı."
   }
 }

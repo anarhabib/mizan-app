@@ -25,6 +25,7 @@ import { CurrencySettingsForm } from "./CurrencySettingsForm";
 import { PriceRoundingForm } from "./PriceRoundingForm";
 import { PurityForm } from "./SettingsForms";
 import { ProductCategoriesSection } from "./ProductCategoriesSection";
+import { CatalogSettingsSection } from "./CatalogSettingsSection";
 
 export function SettingsPage() {
   const workspace = useWorkspace();
@@ -252,6 +253,8 @@ function OwnerSettings({
           </ul>
         )}
       </section>
+
+      <CatalogSettingsSection scope={scope} />
 
       <ProductCategoriesSection organizationId={scope.organizationId} />
 

@@ -184,6 +184,9 @@ export async function receiveProducts(
       ...acquisitionData(product, total),
       historicalSupplierId: historicalSupplier?.id,
       historicalSupplierName: historicalSupplier?.name,
+      // New products are offered in the catalog unless the user opts out.
+      catalogVisible: product.catalogVisible ?? true,
+      catalogTitle: product.catalogTitle ?? null,
     };
   });
   try {

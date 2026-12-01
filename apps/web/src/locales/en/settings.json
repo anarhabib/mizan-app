@@ -58,5 +58,67 @@
   "genericError": "Something went wrong. Try again.",
   "retry": "Try again",
   "saving": "Saving…",
-  "saved": "Settings saved."
+  "saved": "Settings saved.",
+  "catalog": {
+    "title": "Online catalog",
+    "description": "Customers browse the store's items on their phone through a QR code or link. Each store has its own catalog.",
+    "saved": "Catalog settings saved.",
+    "save": "Save catalog settings",
+    "hoursExample": "Mon–Sat 10:00–20:00",
+    "groups": {
+      "store": "Store details",
+      "display": "What customers see",
+      "address": "Catalog address",
+      "branding": "Logo and cover image"
+    },
+    "fields": {
+      "enabled": "Turn on the catalog",
+      "displayName": "Store name",
+      "address": "Address",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "openingHours": "Opening hours",
+      "description": "Short description",
+      "instagramUrl": "Instagram link",
+      "mapUrl": "Map link",
+      "showPrice": "Show product prices",
+      "showWeight": "Show weight",
+      "showPurity": "Show purity",
+      "indexable": "Show in search engines",
+      "slug": "Link address"
+    },
+    "hints": {
+      "enabled": "When off, the catalog link does not open. Your details are kept.",
+      "displayName": "If empty, “{{name}}” is shown.",
+      "showPrice": "When on, customers see the selling price of items. When off, prices are not shown anywhere in the catalog. Only the fixed selling price recorded on an item is shown; items without a fixed price show no price.",
+      "indexable": "When off, the catalog does not appear in search results such as Google. The link and QR code still work.",
+      "slug": "Lowercase Latin letters, digits and hyphens, 3–40 characters. It is set once because printed QR codes depend on it.",
+      "slugLocked": "The address cannot change because printed QR codes depend on it.",
+      "brandingAfterSave": "You can add a logo and cover image after saving the catalog settings once."
+    },
+    "errors": {
+      "slug": "Use lowercase Latin letters, digits and hyphens (3–40 characters).",
+      "slugTaken": "This address is already taken. Choose another.",
+      "displayName": "The name can be up to 80 characters.",
+      "description": "The description can be up to 600 characters.",
+      "address": "The address can be up to 200 characters.",
+      "openingHours": "Opening hours can be up to 200 characters.",
+      "phone": "Enter the number with the country code, for example +994 50 123 45 67.",
+      "whatsapp": "Enter the number with the country code, for example +994 50 123 45 67.",
+      "mapUrl": "Enter a link starting with https://.",
+      "instagramUrl": "Enter a link starting with https://."
+    },
+    "assets": {
+      "logo": "Logo",
+      "cover": "Cover image",
+      "present": "Added",
+      "none": "Not added",
+      "add": "Add",
+      "replace": "Replace",
+      "remove": "Remove"
+    },
+    "shareTitle": "QR code and sharing",
+    "noOrigin": "The catalog domain is not set yet. The link and QR code appear here once it is configured.",
+    "shareAfterEnable": "The link and QR code appear after the catalog is turned on and saved."
+  }
 }

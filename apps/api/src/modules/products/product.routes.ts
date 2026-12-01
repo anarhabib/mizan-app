@@ -2,8 +2,10 @@ import type { FastifyInstance, FastifyRequest } from "fastify";
 import {
   isSupplierCurrency,
   parseProductAcquisition,
+  parseProductCatalogInput,
   parseProductCreate,
 } from "@mizan/contracts";
+import { updateProductCatalog } from "../catalog/catalog.service.js";
 import { AccessError } from "../access/access.errors.js";
 import { requiredKey } from "../access/idempotency.js";
 import { canManageAsOwner } from "../access/display-mode.js";
@@ -294,6 +296,27 @@ export function registerProductRoutes(
         parsed.input,
         parsed.total,
         categoryId,
+      );
+      return reply.code(204).send();
+    },
+  );
+  app.patch<ProductId>(
+    "/products/:id/catalog",
+    { preHandler },
+    async (request, reply) => {
+      if (!canManageAsOwner(request.access!))
+        throw new AccessError("ACCESS_DENIED");
+      const parsed = parseProductCatalogInput(request.body);
+      if ("field" in parsed)
+        throw new AccessError(
+          "INVALID_PRODUCT",
+          parsed.field === "body" ? undefined : parsed.field,
+        );
+      await updateProductCatalog(
+        options().db,
+        request.access!,
+        request.params.id,
+        parsed.input,
       );
       return reply.code(204).send();
     },

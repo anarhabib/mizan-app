@@ -73,6 +73,8 @@ const fields = {
   acquisitionBreakdown: "acquisitionBreakdown",
   gemstones: "gemstones",
   note: "note",
+  catalogVisible: "catalogVisible",
+  catalogTitle: "catalogTitle",
 } as const satisfies Record<string, ProductField>;
 
 function productField(field: string): ProductField | undefined {
@@ -161,6 +163,11 @@ export function resolveProductForm(
     ...productAcquisitionValues(values, acquisitionOnly),
     ...identity,
     note: values.note,
+    ...(!acquisitionOnly && {
+      catalogVisible: values.catalogVisible ?? true,
+      catalogTitle:
+        values.catalogVisible === false ? null : values.catalogTitle || null,
+    }),
     gemstones: values.gemstones?.length
       ? values.gemstones.map((group) => ({
           ...group,
