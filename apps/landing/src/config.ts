@@ -11,7 +11,7 @@ export const contact = {
 };
 
 /** Where existing customers sign in (the apps/web address). */
-export const appUrl: string = "";
+export const appUrl: string = "https://misqal-staging.pages.dev/";
 
 const greeting = () => tr("Salam! Misqal proqramı ilə maraqlanıram.");
 

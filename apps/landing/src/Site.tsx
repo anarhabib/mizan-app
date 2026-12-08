@@ -245,7 +245,7 @@ function LanguageSwitch({
           type="button"
           lang={code}
           aria-pressed={code === language}
-          className="min-h-10 min-w-8 text-xs font-semibold text-cool uppercase aria-pressed:text-night aria-pressed:underline aria-pressed:decoration-accent-dark aria-pressed:decoration-2 aria-pressed:underline-offset-8"
+          className="min-h-10 min-w-8 max-[24rem]:min-w-6 text-xs font-semibold text-cool uppercase aria-pressed:text-night aria-pressed:underline aria-pressed:decoration-accent-dark aria-pressed:decoration-2 aria-pressed:underline-offset-8"
           onClick={() => onLanguage(code)}
         >
           {code}
@@ -265,9 +265,13 @@ export function Site(props: {
         {tr("Məzmuna keç")}
       </a>
       <header className="sticky top-0 z-30 border-b border-black/10 bg-white">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 max-[24rem]:gap-2 max-[24rem]:px-3">
           <a href="#main" className="shrink-0">
-            <img src={wordmarkLight} alt={tr("Misqal")} className="h-8" />
+            <img
+              src={wordmarkLight}
+              alt={tr("Misqal")}
+              className="h-8 max-[24rem]:h-6"
+            />
           </a>
           <nav
             aria-label={tr("Səhifə bölmələri")}
@@ -278,17 +282,20 @@ export function Site(props: {
             <a href="#features">{tr("Funksiyalar")}</a>
             <a href="#contact">{tr("Əlaqə")}</a>
           </nav>
-          <div className="flex items-center gap-1 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-3 max-[24rem]:gap-0.5">
             <LanguageSwitch {...props} />
             {appUrl && (
               <a
-                className="inline-flex min-h-10 items-center px-2 text-sm font-semibold"
+                className="inline-flex min-h-10 items-center px-2 text-sm font-semibold max-[24rem]:px-1"
                 href={appUrl}
               >
                 {tr("Daxil ol")}
               </a>
             )}
-            <a className="cta cta-dark min-h-10! px-4! text-sm" href="#contact">
+            <a
+              className="cta cta-dark min-h-10! px-4! text-sm max-[24rem]:px-2.5!"
+              href="#contact"
+            >
               {tr("Sifariş et")}
             </a>
           </div>

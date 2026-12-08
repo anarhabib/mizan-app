@@ -32,8 +32,8 @@ pnpm --filter landing pages:deploy
 
 ## Before sharing the page
 
-- Set the WhatsApp number, email and app address in `src/config.ts`. All three are
-  empty for now, so their buttons are hidden.
+- Set the WhatsApp number and email in `src/config.ts`. Both are empty for now,
+  so their buttons are hidden. The sign-in links use `appUrl` there.
 - Confirm the sample photos may be used (see below).
 - Then remove the `noindex` tag in `index.html`.
 
