@@ -163,7 +163,9 @@ export const publicCatalogRoutes: FastifyPluginAsync<
       .header("Content-Security-Policy", "default-src 'none'");
     if (request.headers["if-none-match"] === etag)
       return reply.code(304).send();
-    const bytes = await publicImage(storage, key, size);
+    const bytes = await publicImage(storage, key, size, () =>
+      request.log.warn("Catalog image copy was not saved"),
+    );
     if (!bytes) throw new PublicNotFound();
     return reply.type("image/webp").send(Buffer.from(bytes));
   }

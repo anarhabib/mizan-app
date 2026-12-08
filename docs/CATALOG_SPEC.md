@@ -11,7 +11,7 @@ Status: implemented locally in Task 28 (December 1, 2026), not deployed. The own
 | Prices | Store setting "Məhsul qiymətini göstər", off by default. Only the fixed selling price is shown; items without one show none. When off, the API does not read or return prices. |
 | Weight, purity | Store settings, on by default. |
 | Store identity | `StoreCatalog` per store: name, address, phone, WhatsApp, hours, description, Instagram, map link, logo, cover. Edited by the owner in Settings. The slug is set once. |
-| Photos | Processed on request with `sharp` (orientation applied, all metadata removed, WebP 480/960/1600, no upscaling), cached in API memory and served only after the visibility check. No public copies are stored. |
+| Photos | Processed on request with `sharp` (orientation applied, all metadata removed, WebP 480/960/1600, no upscaling), cached in API memory and in the private bucket under `catalog-copies/` (Task 29), and served only after the visibility check. No public copies are stored. Copies of replaced photos are not deleted. |
 | QR and sharing | Settings and each visible product show a QR code (generated on the device with `uqr`), share, copy and PNG/SVG download. The customer product page has a Share button. |
 | App | `apps/catalog`: React server rendering in one Cloudflare Pages `_worker.js`, Tailwind v4, about 1 KB of optional client script. |
 
