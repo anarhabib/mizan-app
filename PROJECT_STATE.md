@@ -8,6 +8,12 @@
 - Earlier entries list physical iOS and Android checks, live Storage verification, staging deployment and live smoke tests as open. No later entry records them as complete.
 - Documentation refresh: the contracts build, 30 contracts tests and 181 web tests passed. API and database tests were not run. The revised backup verification SQL was checked against the Prisma schema but not executed, because Docker was not running.
 
+## Task 29 — saved catalog image copies (December 8, 2026)
+
+- Resized catalog photos are saved in the private `product-photos` bucket under `catalog-copies/v1/<size>/`, so an API restart does not resize them again. No migration or new dependency. Copies of replaced photos are not deleted.
+- 5 new image tests, the API build, typecheck, lint and Prettier passed. Database integration tests were not run (Docker was not running). Saving to hosted Storage and the speed change are not verified; both need a deployed API.
+- Before the change, on `misqal-katalog.pages.dev` with the API awake: page 0.15–0.18 s, a first-time image resize 0.8–1.1 s, 24 images 2.8 s.
+
 ## Task 28 — public jewelry catalog (December 1, 2026)
 
 - `apps/catalog` renders each store's storefront and product pages on the server (one Cloudflare Pages `_worker.js`), in az, en and ru. Owners manage it in Settings → Onlayn kataloq and per product with "Kataloqda göstər". Decisions: [catalog spec](docs/CATALOG_SPEC.md#approved-decisions-task-28).

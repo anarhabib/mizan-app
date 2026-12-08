@@ -11,8 +11,12 @@ export function imageVersion(key: string) {
   return createHash("sha256").update(key).digest("base64url").slice(0, 16);
 }
 
-// Processed copies are kept in memory (bounded). They are cheap to rebuild,
-// and keeping them out of Storage means there is nothing public to clean up.
+// Processed copies are kept in memory (bounded) and in the private bucket, so a
+// restarted server does not resize every photo again. Access is still decided
+// per request from the database; a copy is never reachable on its own.
+// Change the version when processImage output changes.
+const copyKey = (key: string, size: number) =>
+  `catalog-copies/v1/${size}/${key}`;
 const cache = new Map<string, Uint8Array>();
 let cacheBytes = 0;
 const inflight = new Map<string, Promise<Uint8Array | null>>();
@@ -50,6 +54,7 @@ export async function publicImage(
   storage: ProductPhotoStorage | undefined,
   key: string,
   size: PublicImageSize,
+  onCopyError?: () => void,
 ): Promise<Uint8Array | null> {
   if (!storage?.read) return null;
   const id = `${key}:${size}`;
@@ -62,10 +67,21 @@ export async function publicImage(
   let pending = inflight.get(id);
   if (!pending) {
     pending = (async () => {
+      // A copy that cannot be read is rebuilt from the original.
+      const copy = await storage.read!(
+        copyKey(key, size),
+        maxOriginalBytes,
+      ).catch(() => null);
+      if (copy) {
+        remember(id, copy);
+        return copy;
+      }
       const original = await storage.read!(key, maxOriginalBytes);
       if (!original) return null;
       const bytes = await processImage(original, size);
       remember(id, bytes);
+      // Not awaited: the visitor does not wait for the copy to be saved.
+      void storage.write?.(copyKey(key, size), bytes).catch(onCopyError);
       return bytes;
     })().finally(() => inflight.delete(id));
     inflight.set(id, pending);

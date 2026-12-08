@@ -8,6 +8,8 @@ export interface ProductPhotoStorage {
   signDownloads(keys: string[]): Promise<Map<string, string>>;
   /** Reads a private object for server-side processing; null when it is missing. */
   read?(key: string, maxBytes: number): Promise<Uint8Array | null>;
+  /** Stores a server-made WebP copy in the private bucket, replacing any previous one. */
+  write?(key: string, bytes: Uint8Array): Promise<void>;
 }
 
 type PhotoScope = Pick<AccessContext, "organizationId" | "storeId">;
@@ -156,6 +158,26 @@ export function createProductPhotoStorage(
       if (bytes.byteLength > maxBytes)
         throw new AccessError("PHOTO_UNAVAILABLE");
       return bytes;
+    },
+    async write(key, bytes) {
+      let response: Response;
+      try {
+        response = await fetch(base + "/object/" + path(key), {
+          method: "POST",
+          headers: {
+            apikey: serviceRoleKey,
+            Authorization: "Bearer " + serviceRoleKey,
+            "Content-Type": "image/webp",
+            "x-upsert": "true",
+          },
+          body: new Uint8Array(bytes),
+          redirect: "error",
+          signal: AbortSignal.timeout(10000),
+        });
+      } catch {
+        throw new AccessError("PHOTO_UNAVAILABLE");
+      }
+      if (!response.ok) throw new AccessError("PHOTO_UNAVAILABLE");
     },
     async signDownloads(keys) {
       const requested = new Set(keys);
