@@ -1,0 +1,639 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource-variable/jost/wght.css";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", Georgia, serif;
+  --font-jost: "Jost Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Brand accent: lime on dark, a darkened mix on light (as in the app). */
+  --color-lime: #aee036;
+  --color-accent-dark: #5a7529;
+  --color-night: #14171b;
+  --color-body: #4b5560;
+  --color-cool: #5f6b78;
+  --color-warm: #675d54;
+  --color-chat: #d9f2c9;
+  /* Storefront tokens, as in apps/catalog. */
+  --color-ivory: #f8f5ef;
+  --color-cream: #efe9df;
+  --color-ink: #1f1a16;
+  --color-hairline: #d9cfc1;
+  --color-bronze: #8a6941;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: #f3f4f6;
+    color: #14171b;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 2px;
+  }
+  #contact :focus-visible {
+    outline-color: var(--color-lime);
+  }
+}
+
+@layer components {
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
+    background: #fff;
+    padding: 0.5rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .cta {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0 1.25rem;
+    font-weight: 600;
+  }
+  .cta-dark {
+    background: #14171b;
+    color: #fff;
+  }
+  .cta-line {
+    border-color: #14171b;
+  }
+  .cta-lime {
+    background: var(--color-lime);
+    color: #14171b;
+  }
+  .cta-line-light {
+    border-color: rgb(255 255 255 / 0.4);
+  }
+  .pill {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid rgb(20 23 27 / 0.18);
+    border-radius: 999px;
+    padding: 0.25rem 0.9rem;
+    font-size: 0.875rem;
+  }
+  .pill:hover {
+    border-color: var(--color-night);
+  }
+  .pill[aria-pressed="true"] {
+    border-color: var(--color-night);
+    background: var(--color-night);
+    color: #fff;
+  }
+
+  /* ---------- demo app window: same tokens as apps/web ---------- */
+  .app-window {
+    --ui-bg: #e5e8ec;
+    --ui-card: #ffffff;
+    --ui-fg: #14171b;
+    --ui-muted: #5f6b78;
+    --ui-muted-bg: #eef1f5;
+    --ui-border: #cbd1d8;
+    --ui-control: #f3f5f7;
+    --ui-control-border: #78828e;
+    --ui-primary: #181d1f;
+    --ui-primary-fg: #f9fbfb;
+    --ui-accent: color-mix(in srgb, #aee036 54%, #14171b);
+    --good-bg: #e3f6e8;
+    --good-fg: #14632b;
+    --warn-bg: #fff3cc;
+    --warn-fg: #7a5200;
+    --bad-bg: #fde4e2;
+    --bad-fg: #a3231a;
+    color-scheme: light;
+    height: min(46rem, calc(100svh - 6rem));
+    min-height: 32rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--ui-bg);
+    color: var(--ui-fg);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .app-window.dark {
+    --ui-bg: #08090b;
+    --ui-card: #14171b;
+    --ui-fg: #f9fbfb;
+    --ui-muted: #9ca8ae;
+    --ui-muted-bg: #1f242a;
+    --ui-border: #2e353d;
+    --ui-control: #262c33;
+    --ui-control-border: #444d57;
+    --ui-primary: #e2e7e9;
+    --ui-primary-fg: #181d1f;
+    --ui-accent: #aee036;
+    --good-bg: #12301d;
+    --good-fg: #5fd982;
+    --warn-bg: #3a2e0a;
+    --warn-fg: #f5c542;
+    --bad-bg: #3a1512;
+    --bad-fg: #ff7a70;
+    color-scheme: dark;
+  }
+  .app-window {
+    box-shadow:
+      0 0 0 1px rgb(20 23 27 / 0.14),
+      0 1.5rem 3.5rem rgb(20 23 27 / 0.16);
+  }
+  .ui-section {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+    border: 1px solid var(--ui-border);
+    border-radius: 0.55rem;
+    background: var(--ui-muted-bg);
+    padding: 1rem;
+  }
+  .ui-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .ui-table th {
+    background: var(--ui-muted-bg);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .ui-table th,
+  .ui-table td {
+    padding: 0.4rem 0.5rem;
+  }
+  .ui-table tbody tr {
+    border-top: 1px solid var(--ui-border);
+  }
+  .app-window :focus-visible {
+    outline-color: var(--ui-accent);
+  }
+  .app-window input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    accent-color: var(--ui-accent);
+  }
+  .ui-title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .ui-card {
+    min-width: 0;
+    border: 1px solid var(--ui-border);
+    border-radius: 0.55rem;
+    background: var(--ui-card);
+    padding: 0.75rem;
+  }
+  .ui-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .ui-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.25rem;
+    border: 1px solid var(--ui-control-border);
+    border-radius: 0.45rem;
+    background: var(--ui-control);
+    padding: 0 0.6rem;
+  }
+  /* 16px stops iOS from zooming the page when a field gets focus. */
+  @media (pointer: coarse) {
+    .ui-control {
+      min-height: 2.75rem;
+      font-size: 1rem;
+    }
+  }
+  .ui-btn {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 0.45rem;
+    padding: 0.25rem 0.75rem;
+    font-weight: 500;
+  }
+  .ui-btn:disabled {
+    opacity: 0.45;
+  }
+  .ui-btn-solid {
+    background: var(--ui-primary);
+    color: var(--ui-primary-fg);
+  }
+  .ui-btn-outline {
+    border-color: var(--ui-control-border);
+    background: var(--ui-control);
+  }
+  .ui-btn-ghost:hover {
+    background: var(--ui-muted-bg);
+  }
+  .ui-btn-danger {
+    background: var(--bad-bg);
+    color: var(--bad-fg);
+  }
+  .ui-tab {
+    border-radius: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    color: var(--ui-muted);
+  }
+  .ui-tab[aria-pressed="true"] {
+    background: var(--ui-card);
+    box-shadow: inset 0 -2px var(--ui-accent);
+    color: var(--ui-fg);
+  }
+  .ui-nav {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 0.45rem;
+    padding: 0 0.6rem;
+  }
+  .ui-nav[aria-current="page"] {
+    background: var(--ui-muted-bg);
+    box-shadow: inset 3px 0 var(--ui-accent);
+    font-weight: 600;
+  }
+  .ui-bottom-nav {
+    display: grid;
+    min-width: 0;
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.1rem;
+    color: var(--ui-muted);
+    font-size: 0.625rem;
+  }
+  .ui-bottom-nav[aria-current="page"] {
+    box-shadow: inset 0 2px var(--ui-accent);
+    color: var(--ui-fg);
+    font-weight: 600;
+  }
+  .ui-badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ui-badge-good {
+    background: var(--good-bg);
+    color: var(--good-fg);
+  }
+  .ui-badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+  }
+  .ui-badge-bad {
+    background: var(--bad-bg);
+    color: var(--bad-fg);
+  }
+  .ui-badge-neutral {
+    border: 1px solid var(--ui-border);
+  }
+  .ui-switch {
+    position: relative;
+    width: 2.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--ui-control-border);
+  }
+  .ui-switch::after {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: #fff;
+    content: "";
+    transition: translate 0.15s;
+  }
+  .ui-switch[aria-checked="true"] {
+    background: var(--ui-accent);
+  }
+  .ui-switch[aria-checked="true"]::after {
+    translate: 1rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-sheet {
+      animation: sheet-in 0.2s ease-out;
+    }
+  }
+
+  /* ---------- customer phone ---------- */
+  .phone {
+    width: min(19rem, 100%);
+    height: 38rem;
+    margin-inline: auto;
+    border-radius: 2.25rem;
+    background: #0d0f12;
+    padding: 0.6rem;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.18),
+      0 1.5rem 3rem rgb(0 0 0 / 0.25);
+  }
+  .phone-status {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1.25rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .phone-island {
+    width: 5rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: #0d0f12;
+  }
+  .phone-battery {
+    width: 1.4rem;
+    height: 0.65rem;
+    border-radius: 0.2rem;
+    background: currentColor;
+  }
+  .catalog-eyebrow {
+    color: var(--color-warm);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .catalog-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  /* Same 4:5 frame as apps/catalog: white studio grounds melt into cream. */
+  .frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-cream);
+  }
+  .frame > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+  }
+  .phone-screen,
+  .phone-screen * {
+    scrollbar-width: none;
+  }
+  .phone-screen {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-jost);
+    text-align: left;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    translate: 2rem 0;
+    opacity: 0;
+  }
+}
+
+/*
+ * Motion. Marketing surfaces move a little; the demo is used repeatedly, so it
+ * only changes colour. Hover is limited to real pointers and everything that
+ * moves is limited to visitors who have not asked for reduced motion.
+ */
+@layer components {
+  .cta,
+  .pill,
+  .lift,
+  .nav-links a,
+  .ui-btn,
+  .ui-nav,
+  .ui-tab,
+  .ui-bottom-nav,
+  .ui-switch,
+  .catalog-btn {
+    transition-property:
+      background-color, border-color, color, box-shadow, translate, scale,
+      filter;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta,
+  .pill,
+  .nav-links a,
+  .catalog-btn {
+    transition-duration: 180ms;
+  }
+  .lift {
+    transition-duration: 280ms;
+  }
+  .ui-btn,
+  .ui-nav,
+  .ui-tab,
+  .ui-bottom-nav,
+  .ui-switch {
+    transition-duration: 120ms;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover {
+      box-shadow: 0 0.6rem 1.25rem rgb(20 23 27 / 0.18);
+    }
+    .cta-dark:hover {
+      background: #2b323a;
+    }
+    .cta-line:hover {
+      background: var(--color-night);
+      color: #fff;
+    }
+    .cta-lime:hover {
+      background: #c2ee52;
+    }
+    .cta-line-light:hover {
+      border-color: #fff;
+      background: rgb(255 255 255 / 0.1);
+    }
+    .pill:hover {
+      background: #fff;
+      box-shadow: 0 0.4rem 0.9rem rgb(20 23 27 / 0.1);
+    }
+    .pill[aria-pressed="true"]:hover {
+      background: #2b323a;
+    }
+    .lift:hover {
+      box-shadow: 0 1rem 2rem rgb(20 23 27 / 0.12);
+    }
+    .nav-links a {
+      background: linear-gradient(
+          var(--color-accent-dark),
+          var(--color-accent-dark)
+        )
+        left bottom / 0 2px no-repeat;
+      transition-property: background-size;
+    }
+    .nav-links a:hover {
+      background-size: 100% 2px;
+    }
+
+    .ui-btn:not(:disabled):hover {
+      filter: brightness(0.93);
+    }
+    .app-window.dark .ui-btn:not(:disabled):hover {
+      filter: brightness(1.15);
+    }
+    .ui-btn-ghost:hover,
+    .ui-nav:hover {
+      background: var(--ui-muted-bg);
+    }
+    .ui-tab:hover,
+    .ui-bottom-nav:hover {
+      color: var(--ui-fg);
+    }
+    .ui-switch:hover {
+      filter: brightness(1.1);
+    }
+    .ui-table tbody tr:hover {
+      background: var(--ui-muted-bg);
+    }
+    .catalog-btn:hover {
+      filter: brightness(1.25);
+    }
+    /* Same photo zoom as the real catalog. */
+    .phone .frame > img {
+      transition: scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .phone li button:hover .frame > img {
+      scale: 1.05;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      .cta:hover,
+      .pill:hover {
+        translate: 0 -2px;
+      }
+      .lift:hover {
+        translate: 0 -4px;
+      }
+      .lift svg {
+        transition: scale 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .lift:hover svg {
+        scale: 1.15;
+      }
+    }
+    .cta:active,
+    .pill:active,
+    .catalog-btn:active {
+      translate: 0 0;
+      scale: 0.97;
+    }
+    .ui-btn:not(:disabled):active {
+      scale: 0.98;
+    }
+    .hero-rise > * {
+      animation: rise 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .hero-rise > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+    .hero-rise > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+    .hero-rise > :nth-child(4) {
+      animation-delay: 240ms;
+    }
+    /* The live link between app and catalog: the count answers each change. */
+    .count-pop {
+      display: inline-block;
+      animation: count-pop 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes count-pop {
+  40% {
+    scale: 1.45;
+  }
+}

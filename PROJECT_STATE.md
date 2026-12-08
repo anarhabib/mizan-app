@@ -1,5 +1,9 @@
 # Misqal project state
 
+## Landing page (Task 30)
+
+- `apps/landing` is a static marketing page in az, en and ru with an in-memory interactive demo and live catalog preview. Prepared for Cloudflare Pages (`misqal-landing`), not yet deployed. Contacts and the app address in `apps/landing/src/config.ts` are empty, so their buttons are hidden, and the page is `noindex`. See [its README](apps/landing/README.md).
+
 ## Current status (December 1, 2026)
 
 - `main` includes work through Task 25 (sale returns and refunds, [PR #64](https://github.com/anarhabib/mizan-app/pull/64)) and the UI changes in [PR #65](https://github.com/anarhabib/mizan-app/pull/65).
